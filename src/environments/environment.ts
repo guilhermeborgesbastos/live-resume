@@ -20,7 +20,22 @@ export const environment = {
     siteUrl: "https://guilhermeborgesbastos.com",
     pitch: "Hello, I'm a Full-stack Web Developer with 10+ years of experience designing web and mobile projects. Find out more in my live-resume!",
     // an app of yours linked from the header menu (opens in a new tab); leave it empty to hide the link
-    sideProjectUrl: "https://inburgering.guilhermeborgesbastos.com/"
+    sideProjectUrl: "https://inburgering.guilhermeborgesbastos.com/",
+    // a book of yours, featured between Experience and Posts and linked from the welcome area: per
+    // language, where to get the free reading copy, where to listen, and the cover (under src/).
+    // Its texts are the book@@book.* entries in the xlf files. Set it to null to hide both.
+    book: {
+      en: {
+        readUrl: "https://lordsoftheclouds.com/get/",
+        listenUrl: "https://lordsoftheclouds.com/audiobook/",
+        cover: "assets/book/cover-en.webp"
+      },
+      pt: {
+        readUrl: "https://senhoresdasnuvens.com/baixar/",
+        listenUrl: "https://senhoresdasnuvens.com/audiolivro/",
+        cover: "assets/book/cover-pt.webp"
+      }
+    }
   },
   // Your Firebase web app's config (Firebase console → Project settings → Your apps). Left empty,
   // the site runs without Firebase: no analytics, the contact form reports that it can't send,

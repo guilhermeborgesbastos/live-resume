@@ -1,5 +1,10 @@
 
 @media screen and (max-width: 1024px) {
+    .book-link {
+        margin-top: 1em;
+        font-size: 15px;
+    }
+
     #welcome {
         height: 585px;
     }
@@ -10,6 +15,11 @@
 }
 
 @media screen and (max-width: 880px) {
+    .book-link {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
     #welcome {
         height: 465px;
     }
@@ -30,6 +40,21 @@
 }
 
 @media screen and (max-width: 600px) {
+    /* Two short lines fit beside the illustration, above the About card. */
+    .book-link {
+        gap: 7px;
+        margin: 6px 8px 0 -20px;
+        padding: 6px 12px;
+        border-radius: 18px;
+        font-size: 12px;
+        line-height: 1.25;
+    }
+
+    .book-link span {
+        max-width: 11em;
+        text-wrap: balance;
+    }
+
     #welcome {
         height: 290px;
     }
@@ -40,6 +65,10 @@
 }
 
 @media screen and (max-width: 500px) {
+    .book-link {
+        margin-left: -35px;
+    }
+
     #welcome {
         height: 250px;
     }
@@ -50,6 +79,11 @@
 }
 
 @media screen and (max-width: 320px) {
+    /* No room left between the speech bubble and the About card. */
+    .book-link {
+        display: none;
+    }
+
     #welcome {
         height: 220px;
     }

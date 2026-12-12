@@ -684,6 +684,56 @@
         <target>Recarregar a página</target>
         <note priority="1" from="description">assistant</note>
       </trans-unit>
+      <trans-unit id="book.welcomeLink" datatype="html">
+        <source>Co-author of The Lords of the Clouds</source>
+        <target>Coautor de Os Senhores das Nuvens</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.coverAlt" datatype="html">
+        <source>Cover of the book The Lords of the Clouds</source>
+        <target>Capa do livro Os Senhores das Nuvens</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.badge" datatype="html">
+        <source>Free book + audiobook</source>
+        <target>Livro + audiolivro grátis</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.title" datatype="html">
+        <source>Beyond the code: The Lords of the Clouds</source>
+        <target>Além do código: Os Senhores das Nuvens</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.description" datatype="html">
+        <source>I'm co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence, and the power of technology platforms. Explore the ideas in the format that suits you—free in English and Portuguese.</source>
+        <target>Sou coautor de Os Senhores das Nuvens, um livro sobre tecnofeudalismo, dependência digital e o poder das plataformas de tecnologia. Conheça as ideias no formato que preferir—grátis em português e inglês.</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.platforms" datatype="html">
+        <source>Platform power</source>
+        <target>Poder das plataformas</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.dependence" datatype="html">
+        <source>Digital dependence</source>
+        <target>Dependência digital</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.everyday" datatype="html">
+        <source>Technology and everyday life</source>
+        <target>Tecnologia no cotidiano</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.read" datatype="html">
+        <source>Get the free book</source>
+        <target>Receber o livro grátis</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.listen" datatype="html">
+        <source>Listen to the free audiobook</source>
+        <target>Ouvir o audiolivro grátis</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

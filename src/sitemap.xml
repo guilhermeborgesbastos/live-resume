@@ -15,6 +15,11 @@
         <priority>0.80</priority>
     </url>
     <url>
+        <loc>https://guilhermeborgesbastos.com/book</loc>
+        <lastmod>2026-12-12T00:00:00+00:00</lastmod>
+        <priority>0.80</priority>
+    </url>
+    <url>
         <loc>https://guilhermeborgesbastos.com/posts</loc>
         <lastmod>2020-05-19T19:50:06+00:00</lastmod>
         <priority>0.80</priority>

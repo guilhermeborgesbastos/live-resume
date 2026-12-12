@@ -4,6 +4,14 @@
             <img loading="lazy" class="illustration" src="assets/template/welcome/{{characterIllustration}}" alt="{{characterName}}"/>
             <app-welcome-background></app-welcome-background>
         </div>
-        <app-welcome-dialog></app-welcome-dialog>
+        <div class="dialog-column">
+            <app-welcome-dialog></app-welcome-dialog>
+            @if (hasBook) {
+                <a class="book-link" href="#book" [appBookPromoView]="placement" (click)="onBookLink()">
+                    <fa-icon [icon]="faBookOpen" aria-hidden="true"></fa-icon>
+                    <span i18n="book@@book.welcomeLink">Co-author of The Lords of the Clouds</span>
+                </a>
+            }
+        </div>
     </div>
 </section>

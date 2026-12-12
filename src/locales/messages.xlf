@@ -414,6 +414,78 @@
         </context-group>
         <note priority="1" from="description">assistant</note>
       </trans-unit>
+      <trans-unit id="book.coverAlt" datatype="html">
+        <source>Cover of the book The Lords of the Clouds</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">5,7</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.badge" datatype="html">
+        <source>Free book + audiobook</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.title" datatype="html">
+        <source>Beyond the code: The Lords of the Clouds</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.description" datatype="html">
+        <source>I&apos;m co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence, and the power of technology platforms. Explore the ideas in the format that suits you—free in English and Portuguese.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.platforms" datatype="html">
+        <source>Platform power</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.dependence" datatype="html">
+        <source>Digital dependence</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.everyday" datatype="html">
+        <source>Technology and everyday life</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">13,16</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.read" datatype="html">
+        <source>Get the free book</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.listen" datatype="html">
+        <source>Listen to the free audiobook</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/book/book.component.html</context>
+          <context context-type="linenumber">22,27</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
       <trans-unit id="successfulSubmit" datatype="html">
         <source>Thank you for contacting me, I&apos;ll reply to you very soon.</source>
         <context-group purpose="location">
@@ -697,6 +769,14 @@
           <context context-type="linenumber">4,5</context>
         </context-group>
         <note priority="1" from="description">dialog</note>
+      </trans-unit>
+      <trans-unit id="book.welcomeLink" datatype="html">
+        <source>Co-author of The Lords of the Clouds</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/welcome/welcome.component.html</context>
+          <context context-type="linenumber">12,18</context>
+        </context-group>
+        <note priority="1" from="description">book</note>
       </trans-unit>
     </body>
   </file>

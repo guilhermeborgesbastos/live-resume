@@ -20,3 +20,42 @@
     z-index: 1;
     position: relative;
 }
+.dialog-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* A static link under the speech bubble (the bubble floats; this stays put). */
+.book-link {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.5em 0 0 -1em;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background-color: #fff;
+    color: #222f5c;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(34, 47, 92, 0.18);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.book-link:hover {
+    background-color: #222f5c;
+    color: #fff;
+}
+
+.book-link:focus-visible {
+    outline: 3px solid #222f5c;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-link { transition: none; }
+}
