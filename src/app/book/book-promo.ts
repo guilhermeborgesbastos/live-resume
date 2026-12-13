@@ -16,7 +16,6 @@ export type BookSettings = Readonly<Record<string, BookEdition>>;
 
 /** Where on the page the book is promoted. */
 export enum BookPlacement {
-  Welcome = "welcome",
   Feature = "feature"
 }
 
@@ -29,9 +28,7 @@ export enum BookPromoEvent {
   /** A placement stayed at least half visible for a second; once per placement per page load. */
   View = "book_promo_view",
   /** A link to the book's site was activated. */
-  Click = "book_promo_click",
-  /** The welcome link that scrolls to the section: discovery inside the page, not an outbound click. */
-  AnchorClick = "book_anchor_click"
+  Click = "book_promo_click"
 }
 
 const CAMPAIGN = { utm_source: "live_resume", utm_medium: "referral", utm_campaign: "book_coauthor" };
@@ -65,9 +62,5 @@ export class BookPromoService {
 
   click(placement: BookPlacement, format: BookFormat): void {
     this.analytics.logEvent(BookPromoEvent.Click, { placement, format, locale: this.locale });
-  }
-
-  anchorClick(placement: BookPlacement): void {
-    this.analytics.logEvent(BookPromoEvent.AnchorClick, { placement, locale: this.locale });
   }
 }

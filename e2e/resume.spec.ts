@@ -7,7 +7,7 @@ import {
 
 const SECTIONS = ["about", "experience", "posts", "contact"] as const;
 
-/** The featured book (environment `personal.book`); a build without one has no section or welcome link. */
+/** The featured book (environment `personal.book`); a build without one has no section. */
 const BOOK: Record<string, { readUrl: string; listenUrl: string; cover: string }> | null = OWNER.book ?? null;
 
 /** The campaign tags every link to the book's site carries, besides its `utm_content`. */
@@ -193,7 +193,6 @@ for (const locale of LOCALES) {
       const book = page.locator("section#book");
       if (!BOOK) {
         await expect(book).toHaveCount(0);
-        await expect(page.locator("#welcome a.book-link")).toHaveCount(0);
         return;
       }
       const edition = BOOK[locale];
@@ -253,7 +252,7 @@ for (const locale of LOCALES) {
       }
     });
 
-    test("welcome link and deep links open the book section", async ({ page }) => {
+    test("deep links open the book section", async ({ page }) => {
       test.skip(!BOOK, "this build has no featured book");
       await openResume(page, locale);
       const section = page.locator("section#book");
@@ -265,19 +264,12 @@ for (const locale of LOCALES) {
         expect((await title.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height);
       };
 
-      const link = page.locator("#welcome a.book-link");
-      await expect(link).toHaveText(text.book.welcomeLink);
-      await expect(link).toBeInViewport();
-      await link.click();
-      await expect(page).toHaveURL(new RegExp(`/${locale}/#book$`));
+      await openResume(page, locale, "#book");
       await expect(title).toBeInViewport();
       await expectTitleClearOfHeader();
       // Still part of the resume: the assistant button stays, and no header item claims the section.
       await expect(page.locator("app-header .nav-container a.active")).toHaveCount(0);
       await expect(page.locator("app-assistant-launcher button.launcher")).not.toHaveClass(/hidden/);
-
-      await openResume(page, locale, "#book");
-      await expect(title).toBeInViewport();
       await page.goto(`/${locale}/book`);
       await expect(page).toHaveURL(new RegExp(`/${locale}/#book$`));
       await expect(title).toBeInViewport();

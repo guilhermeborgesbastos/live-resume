@@ -17,9 +17,9 @@ export const environment = {
     pitch: "Hello, I'm a Full-stack Web Developer with 10+ years of experience designing web and mobile projects. Find out more in my live-resume!",
     // an app of yours linked from the header menu (opens in a new tab); leave it empty to hide the link
     sideProjectUrl: "https://inburgering.guilhermeborgesbastos.com/",
-    // a book of yours, featured between Experience and Posts and linked from the welcome area: per
+    // a book of yours, featured between Experience and Posts: per
     // language, where to get the free reading copy, where to listen, and the cover (under src/).
-    // Its texts are the book@@book.* entries in the xlf files. Set it to null to hide both.
+    // Its texts are the book@@book.* entries in the xlf files. Set it to null to hide it.
     book: {
       en: {
         readUrl: "https://lordsoftheclouds.com/get/",

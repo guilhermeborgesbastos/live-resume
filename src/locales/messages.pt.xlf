@@ -684,11 +684,6 @@
         <target>Recarregar a página</target>
         <note priority="1" from="description">assistant</note>
       </trans-unit>
-      <trans-unit id="book.welcomeLink" datatype="html">
-        <source>Co-author of The Lords of the Clouds</source>
-        <target>Coautor de Os Senhores das Nuvens</target>
-        <note priority="1" from="description">book</note>
-      </trans-unit>
       <trans-unit id="book.coverAlt" datatype="html">
         <source>Cover of the book The Lords of the Clouds</source>
         <target>Capa do livro Os Senhores das Nuvens</target>

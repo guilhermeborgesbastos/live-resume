@@ -38,7 +38,6 @@ export const TEXT = {
     invalidEmail: "Please, provide a valid email address.",
     requiredMessage: "The message is required.",
     book: {
-      welcomeLink: "Co-author of The Lords of the Clouds",
       coverAlt: "Cover of the book The Lords of the Clouds",
       badge: "Free book + audiobook",
       title: "Beyond the code: The Lords of the Clouds",
@@ -60,7 +59,6 @@ export const TEXT = {
     invalidEmail: "Por favor, insira um e-mail válido.",
     requiredMessage: "A mensagem é obrigatória.",
     book: {
-      welcomeLink: "Coautor de Os Senhores das Nuvens",
       coverAlt: "Capa do livro Os Senhores das Nuvens",
       badge: "Livro + audiolivro grátis",
       title: "Além do código: Os Senhores das Nuvens",
