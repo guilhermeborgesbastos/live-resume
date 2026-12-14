@@ -25,7 +25,9 @@ export enum BookFormat {
   Read = "read",
   Listen = "listen",
   /** The cover, which opens the book's site rather than one format. */
-  Cover = "cover"
+  Cover = "cover",
+  /** The book's title in the description, a link to the same site. */
+  Title = "title"
 }
 
 export enum BookPromoEvent {

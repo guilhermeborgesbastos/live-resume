@@ -25,6 +25,7 @@ export class BookComponent {
 
   readonly edition = bookEdition(this.locale);
   readonly siteUrl = this.edition && campaignUrl(this.edition.siteUrl, this.placement, BookFormat.Cover, this.locale);
+  readonly titleUrl = this.edition && campaignUrl(this.edition.siteUrl, this.placement, BookFormat.Title, this.locale);
   readonly readUrl = this.edition && campaignUrl(this.edition.readUrl, this.placement, BookFormat.Read, this.locale);
   readonly listenUrl = this.edition && campaignUrl(this.edition.listenUrl, this.placement, BookFormat.Listen, this.locale);
 

@@ -218,7 +218,9 @@ for (const locale of LOCALES) {
         { format: "read", selector: "a.action.read", label: text.book.read, url: edition.readUrl },
         { format: "listen", selector: "a.action.listen", label: text.book.listen, url: edition.listenUrl },
         // The cover is a link too, to the home page of this locale's site.
-        { format: "cover", selector: "a.cover", label: "", url: edition.siteUrl }
+        { format: "cover", selector: "a.cover", label: "", url: edition.siteUrl },
+        // So is the book's title in the description.
+        { format: "title", selector: ".description a.title-link", label: locale === "en" ? "The Lords of the Clouds" : "Os Senhores das Nuvens", url: edition.siteUrl }
       ];
       for (const { format, selector, label, url } of actions) {
         const link = book.locator(selector);

@@ -106,6 +106,20 @@ h1 {
     margin: 0;
 }
 
+.title-link {
+    color: #222f5c;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { text-decoration-thickness: 2px; }
+
+    &:focus-visible {
+        outline: 3px solid #222f5c;
+        outline-offset: 2px;
+    }
+}
+
 .topics {
     display: flex;
     flex-wrap: wrap;
