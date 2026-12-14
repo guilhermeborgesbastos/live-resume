@@ -12,8 +12,8 @@ export const CONTEXT_FILE = "assistant-context.txt";
 export const MAX_NOTES = 30;
 export const MAX_TITLE_LENGTH = 60;
 export const MAX_TEXT_LENGTH = 600;
-/** A cheap stand-in for the 1,500-token budget per locale; `snapshot:measure` gives the exact count. */
-export const MAX_LOCALE_CHARACTERS = 5000;
+/** A cheap stand-in for the 1,650-token budget per locale; `snapshot:measure` gives the exact count. */
+export const MAX_LOCALE_CHARACTERS = 5500;
 export const STALE_WARNING_MONTHS = 12;
 export const STALE_ERROR_MONTHS = 24;
 

@@ -147,3 +147,10 @@ title.en: Product delivery and business outcomes
 title.pt: Entrega de produto e resultados de negócio
 en: My work connects technical delivery to business outcomes. At Fácil Tecnologias I built a subscription exam simulator that brought in thousands of new subscriptions a month. At SkyDreamer I helped launch a travel MVP that reached over 5,000 users in its first month while leading development and roadmap priorities.
 pt: Meu trabalho conecta entrega técnica e resultados de negócio. Na Fácil Tecnologias, criei um simulador de provas por assinatura que trouxe milhares de novas assinaturas por mês. Na SkyDreamer, ajudei a lançar um MVP de viagens que alcançou mais de 5.000 usuários no primeiro mês, liderando o desenvolvimento e as prioridades do roadmap.
+
+[book-lords-of-the-clouds]
+updated: 2026-12
+title.en: Co-author of The Lords of the Clouds
+title.pt: Coautor de Os Senhores das Nuvens
+en: Outside my software work, I am co-author of The Lords of the Clouds, published in Portuguese as Os Senhores das Nuvens. The book is about technofeudalism, digital dependence and the power of technology platforms. It is free in English and Portuguese, both as a reading copy and as an audiobook, and this site's book section links to each.
+pt: Fora do meu trabalho com software, sou coautor de Os Senhores das Nuvens, publicado em inglês como The Lords of the Clouds. O livro trata de tecnofeudalismo, dependência digital e do poder das plataformas de tecnologia. Ele é gratuito em português e inglês, para ler e em audiolivro, e a seção do livro neste site leva a cada formato.

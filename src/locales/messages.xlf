@@ -443,7 +443,7 @@
         <note priority="1" from="description">book</note>
       </trans-unit>
       <trans-unit id="book.description" datatype="html">
-        <source>I&apos;m co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence, and the power of technology platforms. Explore the ideas in the format that suits you—free in English and Portuguese.</source>
+        <source>I&apos;m co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence and the power of technology platforms. You can read it or listen to it for free, in English and Portuguese.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
           <context context-type="linenumber">11,13</context>

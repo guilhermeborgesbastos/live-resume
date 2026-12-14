@@ -78,7 +78,7 @@ pt: Trabalho com Java desde 2014, primeiro em apps Android e depois em serviços
 | `related` | Optional. Experience IDs from `experiences.json` (`exp.6`) the note is about; they're added as citation links |
 | `title.en`, `title.pt` | Up to 60 characters; the citation label |
 | `en`, `pt` | Both required, on one line each, up to 600 characters; plain text only |
-| Whole file | At most 30 notes and about 5,000 characters per language (roughly 1,500 tokens, which is what each AI answer pays for) |
+| Whole file | At most 30 notes and about 5,500 characters per language (roughly 1,650 tokens, which is what each AI answer pays for) |
 
 ### Writing good notes
 

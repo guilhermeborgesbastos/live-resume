@@ -700,8 +700,8 @@
         <note priority="1" from="description">book</note>
       </trans-unit>
       <trans-unit id="book.description" datatype="html">
-        <source>I'm co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence, and the power of technology platforms. Explore the ideas in the format that suits you—free in English and Portuguese.</source>
-        <target>I'm co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence, and the power of technology platforms. Explore the ideas in the format that suits you—free in English and Portuguese.</target>
+        <source>I'm co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence and the power of technology platforms. You can read it or listen to it for free, in English and Portuguese.</source>
+        <target>I'm co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence and the power of technology platforms. You can read it or listen to it for free, in English and Portuguese.</target>
         <note priority="1" from="description">book</note>
       </trans-unit>
       <trans-unit id="book.topic.platforms" datatype="html">
