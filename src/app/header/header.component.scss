@@ -112,7 +112,6 @@ header.wide {
         right: 0;
         display: flex;
         flex-direction: column;
-        align-items: stretch;
         gap: 2px;
         min-width: 270px;
         padding: 8px;
@@ -128,6 +127,9 @@ header.wide {
                 box-shadow: none;
             }
         }
+
+        // Every row spans the list, so highlights line up whatever the label's length.
+        li { width: 100%; }
 
         // Share is a utility, set apart from the destinations.
         .utility {
@@ -198,11 +200,6 @@ header.wide {
         @media (prefers-reduced-motion: reduce) {
             &::after { animation: none; }
         }
-    }
-
-    .cv-link {
-        background-color: #fff;
-        box-shadow: $soft-shadow;
     }
 
     // First-visit highlight of the Ask AI link (see HeaderComponent): a white pill fades in
@@ -282,7 +279,7 @@ header.wide {
         gap: 6px;
         padding: 0 14px;
 
-        .logo-container a { font-size: 26px; }
+        .logo-container a { font-size: 30px; }
 
         .nav-container,
         .group > ul {
@@ -291,13 +288,13 @@ header.wide {
 
         .item {
             gap: 6px;
-            padding: 0 7px;
-            font-size: 15px;
+            padding: 0 8px;
+            font-size: 18px;
         }
 
         .language-container ul a {
-            padding: 0 9px;
-            font-size: 15px;
+            padding: 0 10px;
+            font-size: 18px;
         }
     }
 }
