@@ -73,10 +73,10 @@ header.wide {
         gap: 8px;
         box-sizing: border-box;
         min-height: 44px;
-        padding: 0 12px;
+        padding: 0 14px;
         border: 2px solid transparent;
         border-radius: 12px;
-        font-size: 17px;
+        font-size: 20px;
         font-weight: 600;
         color: $navy;
         text-decoration: none;
@@ -165,8 +165,6 @@ header.wide {
         position: relative;
         isolation: isolate;
         margin-right: 8px;
-
-        &:not(.active) { border-color: $navy; }
     }
 
     // Always shown, with a ring that pulses out behind it every 2s (the label stays still).
@@ -256,13 +254,25 @@ header.wide {
             line-height: 44px;
             border-radius: 12px;
             text-decoration: none;
-            font-size: 17px;
+            font-size: 20px;
             font-weight: 600;
             color: #222f5c99;
             transition: color 0.2s;
 
             &:hover, &.active { color: $navy; }
         }
+    }
+}
+
+// The text is 20px where the row has room for it, and steps down as the window narrows.
+@media screen and (max-width: 1399px) {
+    header.wide {
+        .item {
+            padding: 0 11px;
+            font-size: 18px;
+        }
+
+        .language-container ul a { font-size: 18px; }
     }
 }
 

@@ -550,7 +550,7 @@ test("the More disclosure lists the other work and closes predictably", async ({
 for (const locale of LOCALES) {
   test(`${locale} header stays on one row at every width`, async ({ page }) => {
     test.skip(isMobile(page), "resizes a desktop window");
-    for (const width of [320, 375, 768, 1024, 1025, 1060, 1094, 1095, 1199, 1200, 1280, 1440]) {
+    for (const width of [320, 375, 768, 1024, 1025, 1060, 1094, 1095, 1199, 1200, 1280, 1399, 1400, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await openResume(page, locale);
       const layout = await page.evaluate(() => {
