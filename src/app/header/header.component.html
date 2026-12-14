@@ -1,42 +1,117 @@
-<header itemscope itemtype="https://schema.org/WPHeader">
+@if (compact) {
+    <!-- Phones and tablets: the burger menu. -->
+    <header class="mobile" itemscope itemtype="https://schema.org/WPHeader">
 
-    <div class="child navbar-toggle">
-        <fa-icon [icon]="faBars" class="bar-icon" (click)="onToggleBar()"></fa-icon>
-    </div>
+        <div class="child navbar-toggle">
+            <fa-icon [icon]="faBars" class="bar-icon" (click)="toggleMenu()"></fa-icon>
+        </div>
 
-    <div class="child logo-container" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
-        <a (click)="onSectionLink($event, null)" href="#" class="logo" itemprop="name" itemprop="logo">{{ brand }}</a>
-    </div>
+        <div class="child logo-container" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+            <a (click)="onSectionLink($event, null)" href="#" class="logo" itemprop="name">{{ brand }}</a>
+        </div>
 
-    <div class="child nav-container" #nav [hidden]="!hasMenuToggled" itemscope itemtype="https://schema.org/SiteNavigationElement">
-        <ul>
-            <li><a (click)="onSectionLink($event, 'about')" href="#about" data-section="about" itemprop="url"><span itemprop="name" i18n="nav@@aboutMe">About me</span></a></li>
-            <li><a (click)="onSectionLink($event, 'experience')" href="#experience" data-section="experience" itemprop="url"><span itemprop="name" i18n="nav@@experiences">Experiences</span></a></li>
-            <li><a (click)="onSectionLink($event, 'posts')" href="#posts" data-section="posts" itemprop="url"><span itemprop="name" i18n="nav@@posts">Posts</span></a></li>
-            <li><a (click)="onSectionLink($event, 'contact')" href="#contact" data-section="contact" itemprop="url"><span itemprop="name" i18n="nav@@contact">Contact</span></a></li>
-            <li><a (click)="resetMenu()" routerLink="/assistant" data-section="assistant" class="assistant-link" itemprop="url"><span itemprop="name" i18n="nav@@assistant">AI Assistant</span><span class="new-badge" aria-hidden="true" i18n="nav@@assistant.new">New</span></a></li>
-            @if (sideProjectUrl) {
-                <li><a (click)="resetMenu()" [href]="sideProjectUrl" target="_blank" rel="noopener" class="side-project-link" i18n-title="nav@@sideProject.title" title="Free Dutch flashcard game" itemprop="url"><span itemprop="name" class="side-project-label" i18n="nav@@sideProject">Learn Dutch</span><fa-icon [icon]="faExternalLinkAlt" class="external-icon" aria-hidden="true"></fa-icon><fa-icon [icon]="faLanguage" class="compact-icon" aria-hidden="true"></fa-icon></a></li>
+        <div class="child nav-container" [hidden]="!menuOpen" itemscope itemtype="https://schema.org/SiteNavigationElement">
+            <ul>
+                <li><a (click)="onSectionLink($event, 'about')" href="#about" data-section="about" [class.active]="activeSection === 'about'" [attr.aria-current]="current('about')" itemprop="url"><span itemprop="name" i18n="nav@@aboutMe">About me</span></a></li>
+                <li><a (click)="onSectionLink($event, 'experience')" href="#experience" data-section="experience" [class.active]="activeSection === 'experience'" [attr.aria-current]="current('experience')" itemprop="url"><span itemprop="name" i18n="nav@@experiences">Experiences</span></a></li>
+                @if (hasBook) {
+                    <li><a (click)="onSectionLink($event, 'book')" href="#book" data-section="book" [class.active]="activeSection === 'book'" [attr.aria-current]="current('book')" itemprop="url"><span itemprop="name" i18n="nav@@nav.book">Book &amp; audiobook</span></a></li>
+                }
+                <li><a (click)="onSectionLink($event, 'posts')" href="#posts" data-section="posts" [class.active]="activeSection === 'posts'" [attr.aria-current]="current('posts')" itemprop="url"><span itemprop="name" i18n="nav@@posts">Posts</span></a></li>
+                <li><a (click)="onSectionLink($event, 'contact')" href="#contact" data-section="contact" [class.active]="activeSection === 'contact'" [attr.aria-current]="current('contact')" itemprop="url"><span itemprop="name" i18n="nav@@contact">Contact</span></a></li>
+                <li><a (click)="closeMenus()" routerLink="/assistant" data-section="assistant" class="assistant-link" [class.active]="activeSection === 'assistant'" itemprop="url"><span itemprop="name" i18n="nav@@assistant">AI Assistant</span><span class="new-badge" aria-hidden="true" i18n="nav@@assistant.new">New</span></a></li>
+                @if (sideProjectUrl) {
+                    <li><a (click)="closeMenus()" [href]="sideProjectUrl" target="_blank" rel="noopener" class="side-project-link" i18n-title="nav@@sideProject.title" title="Free Dutch flashcard game" itemprop="url"><span itemprop="name" i18n="nav@@sideProject">Learn Dutch</span><fa-icon [icon]="faExternalLinkAlt" class="external-icon" aria-hidden="true"></fa-icon></a></li>
+                }
+                <li><a (click)="closeMenus()" [href]="cvFile" i18n-title="nav@@open.as.pdf" title="Open Resume as PDF" target="_blank"><fa-icon [icon]="faCloudDownloadAlt" class="bar-icon"></fa-icon></a></li>
+            </ul>
+        </div>
+
+        <div class="child language-container">
+            <div class="frame">
+                <ul>
+                    <li itemprop="availableLanguage" itemscope itemtype="https://schema.org/Language">
+                        <a [href]="localeHref('en')" [class.active]="locale === 'en'" itemprop="name">EN</a>
+                    </li>
+                    <li itemprop="availableLanguage" itemscope itemtype="https://schema.org/Language">
+                        <a [href]="localeHref('pt')" [class.active]="locale === 'pt'" itemprop="name">PT</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        @if (canShare) {
+            <div class="child share-container" style="display: block">
+                <fa-icon [icon]="faShareAlt" class="icon" (click)="share()" alt="share" itemprop="share"></fa-icon>
+            </div>
+        }
+
+    </header>
+} @else {
+    <!-- From 1025px: the sections in a row, other work under More. -->
+    <header class="wide" itemscope itemtype="https://schema.org/WPHeader">
+
+        <div class="logo-container" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+            <a (click)="onSectionLink($event, null)" href="#" class="logo" itemprop="name">{{ brand }}</a>
+        </div>
+
+        <nav class="nav-container" i18n-aria-label="nav@@nav.main" aria-label="Main"
+            itemscope itemtype="https://schema.org/SiteNavigationElement">
+
+            <div class="group">
+                <ul>
+                    <li><a class="item" (click)="onSectionLink($event, 'about')" href="#about" data-section="about" [class.active]="activeSection === 'about'" [attr.aria-current]="current('about')" itemprop="url"><span itemprop="name" i18n="nav@@aboutMe">About me</span></a></li>
+                    <li><a class="item" (click)="onSectionLink($event, 'experience')" href="#experience" data-section="experience" [class.active]="activeSection === 'experience'" [attr.aria-current]="current('experience')" itemprop="url"><span itemprop="name" i18n="nav@@experiences">Experiences</span></a></li>
+                    <li><a class="item" (click)="onSectionLink($event, 'posts')" href="#posts" data-section="posts" [class.active]="activeSection === 'posts'" [attr.aria-current]="current('posts')" itemprop="url"><span itemprop="name" i18n="nav@@posts">Posts</span></a></li>
+                    <li><a class="item contact-link" (click)="onSectionLink($event, 'contact')" href="#contact" data-section="contact" [class.active]="activeSection === 'contact'" [attr.aria-current]="current('contact')" itemprop="url"><span itemprop="name" i18n="nav@@contact">Contact</span></a></li>
+                </ul>
+            </div>
+
+            @if (showMore) {
+                <!-- A disclosure, not an ARIA menu: a button that shows ordinary links. -->
+                <div class="group more" #moreGroup (focusout)="onMoreFocusOut($event)">
+                    <button #moreToggle type="button" class="item more-toggle" [class.current]="activeSection === 'book'" [attr.aria-expanded]="moreOpen" aria-controls="more-panel" (click)="toggleMore()">
+                        <span i18n="nav@@nav.more">More</span>
+                        <fa-icon [icon]="faChevronDown" class="chevron" aria-hidden="true"></fa-icon>
+                    </button>
+                    <ul id="more-panel" class="more-panel" [hidden]="!moreOpen">
+                        @if (hasBook) {
+                            <li><a class="item detailed" (click)="onSectionLink($event, 'book')" href="#book" data-section="book" [class.active]="activeSection === 'book'" [attr.aria-current]="current('book')" itemprop="url">
+                                <span class="item-title" itemprop="name" i18n="nav@@nav.book">Book &amp; audiobook</span>
+                                <span class="item-note" i18n="nav@@nav.book.note">Free, in English and Portuguese</span>
+                            </a></li>
+                        }
+                        @if (sideProjectUrl) {
+                            <li><a class="item detailed side-project-link" (click)="closeMenus()" [href]="sideProjectUrl" target="_blank" rel="noopener" itemprop="url">
+                                <span class="item-title"><span itemprop="name" i18n="nav@@sideProject">Learn Dutch</span><fa-icon [icon]="faExternalLinkAlt" class="external-icon" aria-hidden="true"></fa-icon></span>
+                                <span class="item-note" i18n="nav@@sideProject.title">Free Dutch flashcard game</span>
+                            </a></li>
+                        }
+                        @if (canShare) {
+                            <li class="utility"><button type="button" class="item share" (click)="share()"><fa-icon [icon]="faShareAlt" aria-hidden="true"></fa-icon><span i18n="nav@@nav.share">Share</span></button></li>
+                        }
+                    </ul>
+                </div>
             }
-            <li><a (click)="resetMenu()" [href]="cvFile" i18n-title="nav@@open.as.pdf" title="Open Resume as PDF" target="_blank"><fa-icon [icon]="faCloudDownloadAlt" class="bar-icon"></fa-icon></a></li>
-        </ul>
-    </div>
 
-    <div class="child language-container">
-        <div class="frame">
+            <div class="group">
+                <ul>
+                    <li><a class="item assistant-link" (click)="closeMenus()" routerLink="/assistant" data-section="assistant" [class.active]="activeSection === 'assistant'" [class.assistant-intro]="assistantIntro" [attr.aria-current]="activeSection === 'assistant' ? 'page' : null" i18n-aria-label="nav@@nav.askAi.label" aria-label="Ask the AI Assistant" itemprop="url"><span itemprop="name" i18n="nav@@nav.askAi">Ask AI</span><span class="new-badge" aria-hidden="true" i18n="nav@@assistant.new">New</span></a></li>
+                    <li><a class="item cv-link" (click)="closeMenus()" [href]="cvFile" target="_blank" i18n-aria-label="nav@@open.as.pdf" aria-label="Open Resume as PDF"><span>CV</span></a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="language-container">
             <ul>
                 <li itemprop="availableLanguage" itemscope itemtype="https://schema.org/Language">
-                    <a [href]="localeHref('en')" [ngClass]="{'active': locale === 'en'}" itemprop="name">EN</a>
+                    <a [href]="localeHref('en')" [class.active]="locale === 'en'" [attr.aria-current]="locale === 'en' ? 'true' : null" lang="en" itemprop="name">EN</a>
                 </li>
                 <li itemprop="availableLanguage" itemscope itemtype="https://schema.org/Language">
-                    <a [href]="localeHref('pt')" [ngClass]="{'active': locale === 'pt'}" itemprop="name">PT</a>
+                    <a [href]="localeHref('pt')" [class.active]="locale === 'pt'" [attr.aria-current]="locale === 'pt' ? 'true' : null" lang="pt" itemprop="name">PT</a>
                 </li>
             </ul>
         </div>
-    </div>
 
-    <div class="child share-container" #shareBtn>
-        <fa-icon [icon]="faShareAlt" class="icon" (click)="share()" alt="share" itemprop="share"></fa-icon>
-    </div>
-
-</header>
+    </header>
+}

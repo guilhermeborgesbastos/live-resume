@@ -26,7 +26,8 @@ export type Locale = typeof LOCALES[number];
 /** Translated UI strings (from src/locales/messages.*.xlf) that the suite asserts on. */
 export const TEXT = {
   en: {
-    nav: { about: "About me", experience: "Experiences", posts: "Posts", contact: "Contact", sideProject: "Learn Dutch" },
+    nav: { about: "About me", experience: "Experiences", posts: "Posts", contact: "Contact", sideProject: "Learn Dutch",
+      more: "More", book: "Book & audiobook" },
     previous: "Previous",
     next: "Next",
     readMore: "Read more",
@@ -47,7 +48,8 @@ export const TEXT = {
     }
   },
   pt: {
-    nav: { about: "Sobre mim", experience: "Experiências", posts: "Artigos", contact: "Contato", sideProject: "Aprenda Holandês" },
+    nav: { about: "Sobre mim", experience: "Experiências", posts: "Artigos", contact: "Contato", sideProject: "Aprenda Holandês",
+      more: "Mais", book: "Livro e audiolivro" },
     previous: "Anterior",
     next: "Próximo",
     readMore: "Saiba mais",

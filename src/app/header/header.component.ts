@@ -1,98 +1,103 @@
-import { Component, OnInit, Input, ViewChild, ElementRef, Renderer2, LOCALE_ID, AfterViewInit, DestroyRef, inject } from "@angular/core";
-import { faBars, faShareAlt, faCloudDownloadAlt, faExternalLinkAlt, faLanguage, IconDefinition } from "@fortawesome/free-solid-svg-icons";
+import { AfterViewInit, Component, DestroyRef, ElementRef, HostListener, Input, LOCALE_ID, ViewChild, inject } from "@angular/core";
+import { faBars, faChevronDown, faCloudDownloadAlt, faExternalLinkAlt, faShareAlt } from "@fortawesome/free-solid-svg-icons";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
-import { NgClass } from "@angular/common";
 import { Router, RouterLink } from "@angular/router";
 import { environment } from "../../environments/environment";
+import { bookEdition } from "../book/book-promo";
 
-/** localStorage key set once the AI Assistant link has played its first-visit animation. */
+/** localStorage key set once the Ask AI link has played its first-visit animation. */
 const ASSISTANT_INTRO_KEY = "live-resume.assistantIntroSeen";
 /** Wait for the page to settle before drawing attention to the link. */
 const ASSISTANT_INTRO_DELAY = 1200;
 /** Matches the `assistant-intro-pill` animation in header.component.scss. */
 const ASSISTANT_INTRO_DURATION = 2600;
+/**
+ * Up to 1024px the header is the burger menu. Keep in step with the media queries in
+ * header.component.responsivity.scss and the header wrappers of the resume and assistant pages.
+ */
+const COMPACT_QUERY = "(max-width: 1024px)";
 
+/**
+ * The site header. Wide screens show the resume sections in a row, other work behind the More
+ * disclosure, then Ask AI, the CV and the language switch. Phones and tablets keep the burger
+ * menu: one list of every destination, toggled by the bars icon.
+ */
 @Component({
     selector: "app-header",
     templateUrl: "./header.component.html",
-    styleUrls: ["./header.component.scss", "./header.component.responsivity.scss"],
-    imports: [FaIconComponent, NgClass, RouterLink]
+    styleUrls: ["./header.component.scss", "./header.component.mobile.scss", "./header.component.responsivity.scss"],
+    imports: [FaIconComponent, RouterLink]
 })
+export class HeaderComponent implements AfterViewInit {
+  readonly locale = inject(LOCALE_ID);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly compactQuery = window.matchMedia(COMPACT_QUERY);
 
-export class HeaderComponent implements OnInit, AfterViewInit {
-  locale = inject(LOCALE_ID);
-  private renderer = inject(Renderer2);
-  private router = inject(Router);
-  private destroyRef = inject(DestroyRef);
+  /** The section in view on the resume, or "assistant" on the assistant page. */
+  @Input() activeSection: string | null | undefined;
 
-    
-  private _activeSection: any;
-  private _pageXOffset: any;
-  
-  hasMenuToggled: boolean;
-  faBars: IconDefinition;
-  faShareAlt: IconDefinition;
-  faCloudDownloadAlt: IconDefinition;
+  /** The burger-menu layout is showing. */
+  compact = this.compactQuery.matches;
+  menuOpen = false;
+  moreOpen = false;
+  assistantIntro = false;
 
   readonly brand = environment.personal.brand;
   readonly cvFile = environment.personal.cvFile;
   readonly sideProjectUrl = environment.personal.sideProjectUrl;
+  readonly hasBook = !!bookEdition(this.locale);
+  // The Share action exists only where the browser can share.
+  readonly canShare = typeof navigator.share === "function";
+
+  readonly faBars = faBars;
+  readonly faChevronDown = faChevronDown;
+  readonly faShareAlt = faShareAlt;
+  readonly faCloudDownloadAlt = faCloudDownloadAlt;
   readonly faExternalLinkAlt = faExternalLinkAlt;
-  readonly faLanguage = faLanguage;
 
-  @ViewChild("nav") nav: ElementRef;
-  @ViewChild("shareBtn") shareBtn: ElementRef;
+  @ViewChild("moreToggle") moreToggle?: ElementRef<HTMLElement>;
+  @ViewChild("moreGroup") moreGroup?: ElementRef<HTMLElement>;
 
-  // use getter setter to define the properties
-  get activeSection(): any { 
-    return this._activeSection;
-  }
-  
-  get pageXOffset(): any { 
-    return this._pageXOffset;
-  }
-
-  @Input()
-  set pageXOffset(value: any) {
-    this._pageXOffset = value;
-    this.onDetectScreenSize();
+  constructor() {
+    const onChange = () => {
+      this.compact = this.compactQuery.matches;
+      this.closeMenus();
+    };
+    this.compactQuery.addEventListener("change", onChange);
+    this.destroyRef.onDestroy(() => this.compactQuery.removeEventListener("change", onChange));
   }
 
-  @Input()
-  set activeSection(value: any) {
-    this._activeSection = value;
-    this.updateNavigation();
+  /** Whether the wide layout has anything to put under More (Share lives there too). */
+  readonly showMore = this.hasBook || !!this.sideProjectUrl || this.canShare;
+
+  ngAfterViewInit() {
+    this.introduceAssistantLink();
   }
 
-  ngAfterViewInit() {    
-      // Share button available only for browsers that do support it.
-      if (typeof navigator.share === "function") {
-        this.shareBtn.nativeElement.style.display = "block";
-      }
-      // The active section may have been set (e.g. statically by the assistant page) before the view existed.
-      this.updateNavigation();
-      this.introduceAssistantLink();
+  /** `aria-current` for a resume section link. */
+  current(section: string): "location" | null {
+    return this.activeSection === section ? "location" : null;
   }
 
   /*
-   * On a visitor's first visit, briefly highlight the AI Assistant link so it gets noticed. It
-   * only plays where the link is on screen (the desktop nav; the collapsed mobile menu hides it)
-   * and not on the assistant page itself, and it plays once per browser.
+   * On a visitor's first visit, briefly highlight the Ask AI link so it gets noticed. It only
+   * plays where the link is on screen (the wide layout; the burger menu hides it) and not on the
+   * assistant page itself, and it plays once per browser.
   */
   private introduceAssistantLink() {
-    const link: HTMLElement | null = this.nav?.nativeElement.querySelector('a[data-section="assistant"]');
-    if (!link || this.hasFlag(ASSISTANT_INTRO_KEY)) {
+    if (this.hasFlag(ASSISTANT_INTRO_KEY)) {
       return;
     }
     let end: ReturnType<typeof setTimeout> | undefined;
-    // Checked when it would play: the menu state follows the viewport width only after startup.
+    // Checked when it would play: the layout may have changed since startup.
     const start = setTimeout(() => {
-      if (link.offsetParent === null || this.isAssistantRoute()) {
+      if (this.compact || this.isAssistantRoute()) {
         return;
       }
-      this.renderer.addClass(link, "assistant-intro");
+      this.assistantIntro = true;
       this.setFlag(ASSISTANT_INTRO_KEY);
-      end = setTimeout(() => this.renderer.removeClass(link, "assistant-intro"), ASSISTANT_INTRO_DURATION);
+      end = setTimeout(() => this.assistantIntro = false, ASSISTANT_INTRO_DURATION);
     }, ASSISTANT_INTRO_DELAY);
     this.destroyRef.onDestroy(() => {
       clearTimeout(start);
@@ -116,44 +121,42 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     }
   }
 
-  ngOnInit(): void {
-    this.faBars = faBars;
-    this.faShareAlt = faShareAlt;
-    this.faCloudDownloadAlt = faCloudDownloadAlt;
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
   }
 
-  private updateNavigation() {
+  toggleMore() {
+    this.moreOpen = !this.moreOpen;
+  }
 
-    if(this._activeSection && this.renderer && this.nav) {
-      
-      // Remove any selected anchor
-      const activePreviousElem = this.nav.nativeElement.querySelector("a.active");
-      
-      if(activePreviousElem) {
-        this.renderer.removeClass(activePreviousElem, "active");
-      }
+  closeMenus() {
+    this.menuOpen = false;
+    this.moreOpen = false;
+  }
 
-      const targetElem = this.nav.nativeElement.querySelector(`a[data-section="${this._activeSection}"]`);
-      if(targetElem) {
-        this.renderer.addClass(targetElem, "active");
-      }
+  /** Escape closes More and hands focus back to its button. */
+  @HostListener("document:keydown.escape")
+  onEscape() {
+    if (this.moreOpen) {
+      this.moreOpen = false;
+      this.moreToggle?.nativeElement.focus();
     }
   }
 
-  /*
-   * For media types such as tablets and mobile devices, the nav-bar navigation should be
-   * collapsed by default.
-  */
-  private onDetectScreenSize() {
-    this.hasMenuToggled = this.pageXOffset > 1024;
+  /** A click outside closes More. */
+  @HostListener("document:click", ["$event"])
+  onDocumentClick(event: MouseEvent) {
+    if (this.moreOpen && !this.moreGroup?.nativeElement.contains(event.target as Node)) {
+      this.moreOpen = false;
+    }
   }
 
-  onToggleBar() {
-    this.hasMenuToggled = !this.hasMenuToggled;
-  }
-
-  resetMenu() {
-    this.hasMenuToggled = this.pageXOffset > 1024;
+  /** Tabbing out of More closes it, so its links never linger over the page. */
+  onMoreFocusOut(event: FocusEvent) {
+    const next = event.relatedTarget as Node | null;
+    if (this.moreOpen && next && !this.moreGroup?.nativeElement.contains(next)) {
+      this.moreOpen = false;
+    }
   }
 
   /*
@@ -162,7 +165,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
    * instead, which keeps the assistant conversation.
   */
   onSectionLink(event: MouseEvent, section: string | null) {
-    this.resetMenu();
+    this.closeMenus();
     if (!this.isResumeRoute()) {
       event.preventDefault();
       this.router.navigate(["/"], section ? { fragment: section } : {});
@@ -187,14 +190,15 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   }
 
   async share() {
-    try{
+    this.closeMenus();
+    try {
       await navigator.share({
         title: `Live Resume - ${environment.personal.name}`,
         text: environment.personal.pitch,
         url: environment.personal.siteUrl
       });
-    } catch(error) {
+    } catch (error) {
       console.log("You app is not shared, reason: ", error);
-    }    
+    }
   }
 }

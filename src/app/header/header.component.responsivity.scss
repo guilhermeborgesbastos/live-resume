@@ -1,6 +1,6 @@
 @media screen and (max-width: 1420px) {
 
-    header {
+    header.mobile {
 
         .child.language-container {
             margin-right: 40px;
@@ -18,7 +18,7 @@
 
 @media screen and (max-width: 1024px) {
 
-    header {
+    header.mobile {
         background: #fff;
         border-radius: 0 0 15px 15px;
         -webkit-box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
@@ -106,7 +106,7 @@
 
 @media screen and (max-width: 500px) {
 
-    header {
+    header.mobile {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -145,7 +145,7 @@
 
 @media screen and (max-width: 460px) {
 
-    header {
+    header.mobile {
 
         .child.navbar-toggle .bar-icon {
             font-size: 15px;
@@ -181,7 +181,7 @@
 
 @media screen and (max-width: 380px) {
 
-    header {
+    header.mobile {
 
         .child.navbar-toggle .bar-icon {
             font-size: 15px;
@@ -227,34 +227,11 @@
 
 // In the stacked mobile menu the "New" badge follows the label instead of overlapping the link above.
 @media screen and (max-width: 1024px) {
-    header .child.nav-container ul li .new-badge {
+    header.mobile .child.nav-container ul li .new-badge {
         position: relative;
         top: auto;
         right: auto;
         margin-left: 8px;
         vertical-align: middle;
-    }
-}
-
-// Narrow desktops: the side project link shrinks to an icon (the label stays for screen readers
-// and the title tooltip), so the menu and the language switch keep to one row.
-@media screen and (min-width: 1025px) and (max-width: 1420px) {
-    header .child.nav-container ul li .side-project-link {
-        .side-project-label {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-        }
-
-        .external-icon {
-            display: none;
-        }
-
-        .compact-icon {
-            display: inline-block;
-        }
     }
 }

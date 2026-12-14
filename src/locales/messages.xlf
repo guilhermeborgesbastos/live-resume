@@ -10,7 +10,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">13,14</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">63,64</context>
         </context-group>
         <note priority="1" from="description">nav</note>
       </trans-unit>
@@ -74,7 +78,7 @@
         <source>Ask questions about the experience, skills and posts listed in <x id="ownerName" equiv-text="OWNER_NAME"/>&apos;s CV.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/assistant/pages/assistant-page/assistant-page.component.ts</context>
-          <context context-type="linenumber">13</context>
+          <context context-type="linenumber">12</context>
         </context-group>
         <note priority="1" from="description">assistant</note>
       </trans-unit>
@@ -418,7 +422,7 @@
         <source>Cover of the book The Lords of the Clouds</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">5,7</context>
+          <context context-type="linenumber">6,9</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -426,7 +430,7 @@
         <source>Free book + audiobook</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">7,8</context>
+          <context context-type="linenumber">9,10</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -434,7 +438,7 @@
         <source>Beyond the code: The Lords of the Clouds</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">8,9</context>
+          <context context-type="linenumber">10,11</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -442,7 +446,7 @@
         <source>I&apos;m co-author of The Lords of the Clouds, a book about technofeudalism, digital dependence, and the power of technology platforms. Explore the ideas in the format that suits you—free in English and Portuguese.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">9,11</context>
+          <context context-type="linenumber">11,13</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -450,7 +454,7 @@
         <source>Platform power</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">11,13</context>
+          <context context-type="linenumber">13,15</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -458,7 +462,7 @@
         <source>Digital dependence</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">12,14</context>
+          <context context-type="linenumber">14,16</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -466,7 +470,7 @@
         <source>Technology and everyday life</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">13,16</context>
+          <context context-type="linenumber">15,18</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -474,7 +478,7 @@
         <source>Get the free book</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">18,20</context>
+          <context context-type="linenumber">20,22</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -482,7 +486,7 @@
         <source>Listen to the free audiobook</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/book/book.component.html</context>
-          <context context-type="linenumber">22,27</context>
+          <context context-type="linenumber">24,29</context>
         </context-group>
         <note priority="1" from="description">book</note>
       </trans-unit>
@@ -510,7 +514,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">66,70</context>
         </context-group>
         <note priority="1" from="description">nav</note>
       </trans-unit>
@@ -626,7 +634,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">14,15</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">64,65</context>
         </context-group>
         <note priority="1" from="description">nav</note>
       </trans-unit>
@@ -678,11 +690,27 @@
         </context-group>
         <note priority="1" from="description">exp.nav</note>
       </trans-unit>
+      <trans-unit id="nav.book" datatype="html">
+        <source>Book &amp; audiobook</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">80,81</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
       <trans-unit id="posts" datatype="html">
         <source>Posts</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">15,16</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">65,66</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/posts/posts.component.html</context>
@@ -694,7 +722,7 @@
         <source>AI Assistant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">22</context>
         </context-group>
         <note priority="1" from="description">nav</note>
       </trans-unit>
@@ -702,7 +730,11 @@
         <source>New</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">17,19</context>
+          <context context-type="linenumber">22,24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">99,100</context>
         </context-group>
         <note priority="1" from="description">nav</note>
       </trans-unit>
@@ -710,7 +742,11 @@
         <source>Free Dutch flashcard game</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">87,90</context>
         </context-group>
         <note priority="1" from="description">nav</note>
       </trans-unit>
@@ -718,7 +754,11 @@
         <source>Learn Dutch</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">86</context>
         </context-group>
         <note priority="1" from="description">nav</note>
       </trans-unit>
@@ -726,7 +766,59 @@
         <source>Open Resume as PDF</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/header/header.component.html</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">100,105</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.main" datatype="html">
+        <source>Main</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">59,61</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.more" datatype="html">
+        <source>More</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.book.note" datatype="html">
+        <source>Free, in English and Portuguese</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">81,84</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.share" datatype="html">
+        <source>Share</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">91,94</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.askAi.label" datatype="html">
+        <source>Ask the AI Assistant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.askAi" datatype="html">
+        <source>Ask AI</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">99</context>
         </context-group>
         <note priority="1" from="description">nav</note>
       </trans-unit>

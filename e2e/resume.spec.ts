@@ -97,7 +97,7 @@ for (const locale of LOCALES) {
         await expect(sideProject).toHaveAttribute("href", OWNER.sideProjectUrl);
         await expect(sideProject).toHaveAttribute("target", "_blank");
         await expect(sideProject).toHaveAttribute("rel", "noopener");
-        await expect(sideProject.locator("span")).toHaveText(text.nav.sideProject);
+        await expect(sideProject.locator("span[itemprop='name']")).toHaveText(text.nav.sideProject);
       } else {
         await expect(sideProject).toHaveCount(0);
       }
@@ -270,8 +270,9 @@ for (const locale of LOCALES) {
       await openResume(page, locale, "#book");
       await expect(title).toBeInViewport();
       await expectTitleClearOfHeader();
-      // Still part of the resume: the assistant button stays, and no header item claims the section.
-      await expect(page.locator("app-header .nav-container a.active")).toHaveCount(0);
+      // Still part of the resume: the assistant button stays, and the header marks its Book link.
+      await expect(page.locator("app-header .nav-container a.active")).toHaveAttribute("href", "#book");
+      await expect(page.locator("app-header a[href='#book']")).toHaveAttribute("aria-current", "location");
       await expect(page.locator("app-assistant-launcher button.launcher")).not.toHaveClass(/hidden/);
       await page.goto(`/${locale}/book`);
       await expect(page).toHaveURL(new RegExp(`/${locale}/#book$`));
@@ -475,16 +476,120 @@ test("mobile navigation opens and closes", async ({ page }) => {
   await expect(nav).toBeHidden();
   await toggle.click();
   await expect(nav).toBeVisible();
+  // The book has an item of its own in the list, between Experiences and Posts.
+  if (BOOK) {
+    await expect(nav.locator("ul > li a[data-section]")).toHaveText(
+      [TEXT.en.nav.about, TEXT.en.nav.experience, TEXT.en.nav.book, TEXT.en.nav.posts, TEXT.en.nav.contact, /AI Assistant/]);
+    await nav.locator("a[href='#book']").click();
+    await expect(nav).toBeHidden();
+    await expect(page.locator("section#book")).toBeInViewport();
+    await expect(nav.locator("a[href='#book']")).toHaveClass(/active/);
+    await toggle.click();
+  } else {
+    await expect(nav.locator("a[href='#book']")).toHaveCount(0);
+  }
   await nav.locator("a[href='#posts']").click();
   await expect(nav).toBeHidden();
   await expect(page.locator("section#posts")).toBeInViewport();
 });
 
+test("the More disclosure lists the other work and closes predictably", async ({ page }) => {
+  test.skip(isMobile(page), "the burger menu lists these links directly");
+  test.skip(!BOOK && !OWNER.sideProjectUrl, "this build has nothing under More");
+  await openResume(page, "en");
+  const more = page.locator("app-header").getByRole("button", { name: TEXT.en.nav.more, exact: true });
+  const panel = page.locator("app-header #more-panel");
+
+  await expect(more).toHaveText(TEXT.en.nav.more);
+  await expect(more).toHaveAttribute("aria-expanded", "false");
+  await expect(more).toHaveAttribute("aria-controls", "more-panel");
+  await expect(panel).toBeHidden();
+  // Plain site navigation: a list of links, not an ARIA menu.
+  await expect(page.locator("app-header [role='menu'], app-header [role='menuitem']")).toHaveCount(0);
+
+  // Hovering does not open it; the keyboard does.
+  await more.hover();
+  await expect(panel).toBeHidden();
+  await more.focus();
+  await page.keyboard.press("Enter");
+  await expect(panel).toBeVisible();
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  if (OWNER.sideProjectUrl) {
+    await expect(panel.locator("a.side-project-link")).toBeVisible();
+  }
+  await page.keyboard.press("Tab");
+  await expect(panel.locator("a").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(more).toBeFocused();
+
+  await page.keyboard.press("Space");
+  await expect(panel).toBeVisible();
+  await page.mouse.click(5, page.viewportSize()!.height - 5);
+  await expect(panel).toBeHidden();
+
+  // Tabbing past the last link closes it.
+  await more.click();
+  await panel.locator("a, button").last().focus();
+  await page.keyboard.press("Tab");
+  await expect(panel).toBeHidden();
+
+  if (BOOK) {
+    await more.click();
+    await panel.getByRole("link", { name: TEXT.en.nav.book }).click();
+    await expect(panel).toBeHidden();
+    await expect(page).toHaveURL(/\/en\/#book$/);
+    await expect(page.locator("section#book")).toBeInViewport();
+    // The section in view is inside More: the button shows it, the link carries aria-current.
+    await expect(more).toHaveClass(/current/);
+    await expect(page.locator("app-header a[href='#book']")).toHaveAttribute("aria-current", "location");
+  }
+});
+
+// The widths around the old 1025-1094px gap, the burger-menu threshold and the plan's checklist.
+for (const locale of LOCALES) {
+  test(`${locale} header stays on one row at every width`, async ({ page }) => {
+    test.skip(isMobile(page), "resizes a desktop window");
+    for (const width of [320, 375, 768, 1024, 1025, 1060, 1094, 1095, 1199, 1200, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await openResume(page, locale);
+      const layout = await page.evaluate(() => {
+        const box = (selector: string) => document.querySelector(`app-header ${selector}`)?.getBoundingClientRect();
+        const visible = [...document.querySelectorAll<HTMLElement>("app-header .item, app-header .navbar-toggle, app-header .logo, app-header .language-container a")]
+          .filter(element => element.offsetParent !== null)
+          .map(element => element.getBoundingClientRect());
+        return {
+          header: box("header")!.height,
+          logo: box(".logo")!,
+          language: box(".language-container")!,
+          tops: visible.map(rect => rect.top + rect.height / 2),
+          right: Math.max(...visible.map(rect => rect.right)),
+          left: Math.min(...visible.map(rect => rect.left)),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          compact: !!document.querySelector("app-header header.mobile")
+        };
+      });
+      const label = `${locale} at ${width}px`;
+      expect(layout.compact, label).toBe(width <= 1024);
+      expect(layout.overflow, label).toBeLessThanOrEqual(0);
+      expect(layout.header, label).toBeLessThanOrEqual(76);
+      // Every visible control shares the row and stays inside the viewport.
+      expect(Math.max(...layout.tops) - Math.min(...layout.tops), label).toBeLessThanOrEqual(12);
+      expect(layout.left, label).toBeGreaterThanOrEqual(0);
+      expect(layout.right, label).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
 test("desktop navigation is always expanded", async ({ page }) => {
   test.skip(isMobile(page), "desktop-only layout");
   await openResume(page, "en");
   await expect(page.locator("app-header .nav-container")).toBeVisible();
-  await expect(page.locator("app-header .navbar-toggle")).toBeHidden();
+  await expect(page.locator("app-header .navbar-toggle")).toHaveCount(0);
+  // The section in view is marked for assistive technology, not only by color.
+  await page.locator("app-header a[href='#about']").click();
+  await expect(page.locator("app-header a[href='#about']")).toHaveAttribute("aria-current", "location");
+  await expect(page.locator("app-header [aria-current='location']")).toHaveCount(1);
 });
 
 test("posts carousel keeps showing posts when a resize changes the cards per page", async ({ page }) => {
@@ -556,9 +661,10 @@ for (const locale of LOCALES as readonly Locale[]) {
 
 test("share button uses the Web Share API when the browser supports it", async ({ page }) => {
   await openResume(page, "en");
-  const shareButton = page.locator("app-header .share-container");
+  // Share is a button of the burger-menu header, and an action inside More on wide screens.
+  const shareButton = page.locator(isMobile(page) ? "app-header .share-container fa-icon" : "app-header button.share");
   if (!(await page.evaluate(() => typeof navigator.share === "function"))) {
-    await expect(shareButton).toBeHidden();
+    await expect(shareButton).toHaveCount(0);
   }
 
   await page.addInitScript(() => {
@@ -569,8 +675,11 @@ test("share button uses the Web Share API when the browser supports it", async (
     });
   });
   await openResume(page, "en");
+  if (!isMobile(page)) {
+    await page.locator("app-header .more-toggle").click();
+  }
   await expect(shareButton).toBeVisible();
-  await shareButton.locator("fa-icon").click();
+  await shareButton.click();
   await expect.poll(() => page.evaluate(() => (window as any).sharedPayloads)).toEqual([
     expect.objectContaining({ title: `Live Resume - ${OWNER.name}`, url: OWNER.siteUrl })
   ]);

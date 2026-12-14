@@ -1,10 +1,9 @@
-import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from "@angular/core";
 import { Meta } from "@angular/platform-browser";
 import { Router, RouterLink } from "@angular/router";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { HeaderComponent } from "../../../header/header.component";
-import { debounce } from "../../../core/utils";
 import { environment } from "../../../../environments/environment";
 import { AssistantSessionService } from "../../state/assistant-session.service";
 import { AssistantChatComponent } from "../../ui/chat/assistant-chat.component";
@@ -25,7 +24,6 @@ export class AssistantPageComponent implements OnInit, AfterViewInit, OnDestroy 
   readonly session = inject(AssistantSessionService);
 
   readonly faArrowLeft = faArrowLeft;
-  pageXOffset = window.innerWidth;
 
   @ViewChild("heading", { static: true }) heading: ElementRef<HTMLHeadingElement>;
   @ViewChild(AssistantChatComponent, { static: true }) chat: AssistantChatComponent;
@@ -53,11 +51,4 @@ export class AssistantPageComponent implements OnInit, AfterViewInit, OnDestroy 
     if (this.previousDescription !== null) {
       this.meta.updateTag({ name: "description", content: this.previousDescription });
     }
-  }
-
-  @HostListener("window:resize")
-  @debounce(25)
-  checkResize() {
-    this.pageXOffset = window.innerWidth;
-  }
-}
+  }}
