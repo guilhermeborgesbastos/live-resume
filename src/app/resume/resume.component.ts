@@ -9,6 +9,7 @@ import { WelcomeComponent } from "../welcome/welcome.component";
 import { InViewportDirective } from "../core/directive/on-viewport.directive";
 import { AboutComponent } from "../about/about.component";
 import { ExperienceComponent } from "../experience/experience.component";
+import { BookComponent } from "../book/book.component";
 import { PostsComponent } from "../posts/posts.component";
 import { ContactComponent } from "../contact/contact.component";
 import { FooterComponent } from "../footer/footer.component";
@@ -21,7 +22,7 @@ const FRAGMENT_SETTLE_TIME = 2000;
     selector: "app-resume",
     templateUrl: "./resume.component.html",
     styleUrls: ["./resume.component.css", "./resume.component.responsivity.css"],
-    imports: [HeaderComponent, NgClass, WelcomeComponent, InViewportDirective, AboutComponent, ExperienceComponent, PostsComponent, ContactComponent, FooterComponent, AssistantLauncherComponent]
+    imports: [HeaderComponent, NgClass, WelcomeComponent, InViewportDirective, AboutComponent, ExperienceComponent, BookComponent, PostsComponent, ContactComponent, FooterComponent, AssistantLauncherComponent]
 })
 export class ResumeComponent {
   private router = inject(Router);
@@ -32,7 +33,7 @@ export class ResumeComponent {
   activeSection: string;
   // The floating button stays off the welcome section and must not cover the contact form, so it
   // only shows while these sections are active.
-  readonly launcherSections = ["about", "experience", "posts"];
+  readonly launcherSections = ["about", "experience", "book", "posts"];
 
   pageYOffset: number = 0;
   pageXOffset: number;
@@ -74,22 +75,27 @@ export class ResumeComponent {
   private keepFragmentInView(): void {
     this.stopKeepingFragmentInView?.();
     const fragment = this.router.parseUrl(this.router.url).fragment;
-    const target = fragment ? document.getElementById(fragment) : null;
-    if (!target || typeof ResizeObserver === "undefined") {
+    if (!fragment || typeof ResizeObserver === "undefined") {
       return;
     }
-    // Re-align only when a section's height really changes. ResizeObserver also reports every
-    // section once when observing starts; re-aligning then would cut the smooth scroll of an
-    // in-page link short with an instant jump.
-    const heights = new Map<Element, number>();
-    const observer = new ResizeObserver(entries => {
-      const resized = entries.some(entry => {
-        const previous = heights.get(entry.target);
-        heights.set(entry.target, entry.contentRect.height);
-        return previous !== undefined && previous !== entry.contentRect.height;
-      });
-      if (resized) {
-        target.scrollIntoView({ block: "start", behavior: "instant" });
+    // Looked up on every use: a section behind an @if (the book) is rendered only after this runs.
+    const findTarget = () => document.getElementById(fragment);
+    // Re-align only when the layout really moved: the target sits elsewhere in the document, or
+    // the document's height changed (a target near the end can only be reached once the sections
+    // below it have grown). Both are compared with their values from before the first report, so
+    // growth that happens before it is caught too. ResizeObserver also reports every section once
+    // when observing starts; re-aligning then, with nothing moved, would cut the smooth scroll of
+    // an in-page link short with an instant jump.
+    const layout = () => {
+      const target = findTarget();
+      return target ? `${Math.round(target.getBoundingClientRect().top + window.scrollY)}/${document.documentElement.scrollHeight}` : "";
+    };
+    let settled = layout();
+    const observer = new ResizeObserver(() => {
+      const current = layout();
+      if (current !== settled) {
+        settled = current;
+        findTarget()?.scrollIntoView({ block: "start", behavior: "instant" });
       }
     });
     const userEvents = ["wheel", "touchstart", "keydown", "mousedown"];

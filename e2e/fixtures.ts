@@ -36,7 +36,15 @@ export const TEXT = {
     invalidName: "Please, provide a valid name.",
     requiredEmail: "The email is required.",
     invalidEmail: "Please, provide a valid email address.",
-    requiredMessage: "The message is required."
+    requiredMessage: "The message is required.",
+    book: {
+      coverAlt: "Cover of the book The Lords of the Clouds",
+      badge: "Free book + audiobook",
+      title: "Beyond the code: The Lords of the Clouds",
+      topics: ["Platform power", "Digital dependence", "Technology and everyday life"],
+      read: "Get the free book",
+      listen: "Listen to the free audiobook"
+    }
   },
   pt: {
     nav: { about: "Sobre mim", experience: "Experiências", posts: "Artigos", contact: "Contato", sideProject: "Aprenda Holandês" },
@@ -49,7 +57,15 @@ export const TEXT = {
     invalidName: "Por favor, insira um nome válido.",
     requiredEmail: "O e-mail é obrigatório.",
     invalidEmail: "Por favor, insira um e-mail válido.",
-    requiredMessage: "A mensagem é obrigatória."
+    requiredMessage: "A mensagem é obrigatória.",
+    book: {
+      coverAlt: "Capa do livro Os Senhores das Nuvens",
+      badge: "Livro + audiolivro grátis",
+      title: "Além do código: Os Senhores das Nuvens",
+      topics: ["Poder das plataformas", "Dependência digital", "Tecnologia no cotidiano"],
+      read: "Receber o livro grátis",
+      listen: "Ouvir o audiolivro grátis"
+    }
   }
 } as const;
 

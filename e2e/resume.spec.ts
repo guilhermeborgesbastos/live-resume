@@ -7,6 +7,12 @@ import {
 
 const SECTIONS = ["about", "experience", "posts", "contact"] as const;
 
+/** The featured book (environment `personal.book`); a build without one has no section. */
+const BOOK: Record<string, { siteUrl: string; readUrl: string; listenUrl: string; cover: string }> | null = OWNER.book ?? null;
+
+/** The campaign tags every link to the book's site carries, besides its `utm_content`. */
+const BOOK_CAMPAIGN = { utm_source: "live_resume", utm_medium: "referral", utm_campaign: "book_coauthor" };
+
 /**
  * Performs a quick horizontal finger swipe with real (CDP-injected) touch input so HammerJS
  * sees the same pointer stream as on a phone. A mouse drag is not used because starting it
@@ -121,6 +127,7 @@ for (const locale of LOCALES) {
           "#welcome",
           "#about .about-container",
           "#experience .overlay > .container",
+          ...(document.querySelector("#book") ? ["#book > .container"] : []),
           "#posts > .container",
           "#contact > .container"
         ];
@@ -179,6 +186,99 @@ for (const locale of LOCALES) {
       await page.goto(`/${locale}/contact`);
       await expect(page).toHaveURL(new RegExp(`/${locale}/#contact$`));
       await expectScrolledToSection(page, "contact");
+    });
+
+    test("featured book section offers the free book and audiobook", async ({ page, diagnostics }) => {
+      await openResume(page, locale);
+      const book = page.locator("section#book");
+      if (!BOOK) {
+        await expect(book).toHaveCount(0);
+        return;
+      }
+      const edition = BOOK[locale];
+
+      await book.scrollIntoViewIfNeeded();
+      await expect(book.locator(".badge")).toHaveText(text.book.badge);
+      await expect(book.locator("h1")).toHaveText(text.book.title);
+      await expect(book.locator(".topics li")).toHaveText([...text.book.topics]);
+
+      // The localized cover loads into a box its width/height attributes reserved.
+      const cover = book.locator(".cover img");
+      await expect(cover).toHaveAttribute("src", edition.cover);
+      await expect(cover).toHaveAttribute("alt", text.book.coverAlt);
+      await expect(cover).toHaveAttribute("width", "560");
+      await expect(cover).toHaveAttribute("height", "840");
+      await expect.poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+      await expect(book.getByRole("link", { name: text.book.coverAlt })).toHaveCSS("cursor", "pointer");
+      const coverBox = (await cover.boundingBox())!;
+      expect(coverBox.height / coverBox.width).toBeCloseTo(1.5, 1);
+
+      // Each format goes to this locale's page on the book's site, tagged for its campaign reports.
+      const actions = [
+        { format: "read", selector: "a.action.read", label: text.book.read, url: edition.readUrl },
+        { format: "listen", selector: "a.action.listen", label: text.book.listen, url: edition.listenUrl },
+        // The cover is a link too, to the home page of this locale's site.
+        { format: "cover", selector: "a.cover", label: "", url: edition.siteUrl },
+        // So is the book's title in the description.
+        { format: "title", selector: ".description a.title-link", label: locale === "en" ? "The Lords of the Clouds" : "Os Senhores das Nuvens", url: edition.siteUrl }
+      ];
+      for (const { format, selector, label, url } of actions) {
+        const link = book.locator(selector);
+        await expect(link).toHaveText(label);
+        await expect(link).toHaveAttribute("target", "_blank");
+        await expect(link).toHaveAttribute("rel", "noopener");
+        const href = new URL((await link.getAttribute("href"))!);
+        expect(`${href.origin}${href.pathname}`).toBe(url);
+        expect(Object.fromEntries(href.searchParams)).toEqual({ ...BOOK_CAMPAIGN, utm_content: `feature_${format}_${locale}` });
+      }
+      // The two choices carry the same weight and are reachable with the keyboard, in order.
+      const [read, listen] = [book.locator("a.action.read"), book.locator("a.action.listen")];
+      expect((await read.boundingBox())!.height).toBeCloseTo((await listen.boundingBox())!.height, 0);
+      await read.focus();
+      await page.keyboard.press("Tab");
+      await expect(listen).toBeFocused();
+
+      if (FIREBASE_CONFIGURED && environment.firebaseConfig.measurementId) {
+        // Following a link reports the click; the link itself opens without waiting for it.
+        const loggedEvents = (name: string) => page.evaluate(event => ((window as any).dataLayer ?? [])
+          .filter((entry: IArguments) => entry[0] === "event" && entry[1] === event)
+          .map((entry: IArguments) => entry[2]), name);
+        await expect.poll(() => loggedEvents("book_promo_view")).toContainEqual(
+          expect.objectContaining({ placement: "feature", locale }));
+        // (The test keeps the book's site from opening: a new tab would escape the fixture's blocking.)
+        await listen.evaluate(anchor => anchor.addEventListener("click", event => event.preventDefault()));
+        await listen.click();
+        await expect.poll(() => loggedEvents("book_promo_click")).toContainEqual(
+          expect.objectContaining({ placement: "feature", format: "listen", locale }));
+      } else {
+        // Without analytics, seeing the section sends nothing anywhere.
+        await page.waitForTimeout(1200);
+        expect(diagnostics.externalRequests.filter(r => /googleapis|googletagmanager/.test(r))).toEqual([]);
+      }
+    });
+
+    test("deep links open the book section", async ({ page }) => {
+      test.skip(!BOOK, "this build has no featured book");
+      await openResume(page, locale);
+      const section = page.locator("section#book");
+      const title = section.locator("h1");
+      // Once the scroll has ended on the section, its heading sits below the fixed header, not under it.
+      const expectTitleClearOfHeader = async () => {
+        await expect.poll(async () => Math.abs((await section.boundingBox())!.y)).toBeLessThan(2);
+        const header = (await page.locator("app-header header").boundingBox())!;
+        expect((await title.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height);
+      };
+
+      await openResume(page, locale, "#book");
+      await expect(title).toBeInViewport();
+      await expectTitleClearOfHeader();
+      // Still part of the resume: the assistant button stays, and no header item claims the section.
+      await expect(page.locator("app-header .nav-container a.active")).toHaveCount(0);
+      await expect(page.locator("app-assistant-launcher button.launcher")).not.toHaveClass(/hidden/);
+      await page.goto(`/${locale}/book`);
+      await expect(page).toHaveURL(new RegExp(`/${locale}/#book$`));
+      await expect(title).toBeInViewport();
+      await expectTitleClearOfHeader();
     });
 
     test("experience carousel navigates with buttons and swipe", async ({ page }) => {

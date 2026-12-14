@@ -684,6 +684,51 @@
         <target>Reload the page</target>
         <note priority="1" from="description">assistant</note>
       </trans-unit>
+      <trans-unit id="book.coverAlt" datatype="html">
+        <source>Cover of the book The Lords of the Clouds</source>
+        <target>Cover of the book The Lords of the Clouds</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.badge" datatype="html">
+        <source>Free book + audiobook</source>
+        <target>Free book + audiobook</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.title" datatype="html">
+        <source>Beyond the code: The Lords of the Clouds</source>
+        <target>Beyond the code: The Lords of the Clouds</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.description" datatype="html">
+        <source>I'm co-author of <x id="START_LINK" ctype="x-a" equiv-text="&lt;a class=&quot;title-link&quot; [href]=&quot;titleUrl&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; (click)=&quot;onClick(format.Title)&quot;&gt;"/>The Lords of the Clouds<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, a book about technofeudalism, digital dependence and the power of technology platforms. You can read it or listen to it for free, in English and Portuguese.</source>
+        <target>I'm co-author of <x id="START_LINK" ctype="x-a" equiv-text="&lt;a class=&quot;title-link&quot; [href]=&quot;titleUrl&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; (click)=&quot;onClick(format.Title)&quot;&gt;"/>The Lords of the Clouds<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, a book about technofeudalism, digital dependence and the power of technology platforms. You can read it or listen to it for free, in English and Portuguese.</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.platforms" datatype="html">
+        <source>Platform power</source>
+        <target>Platform power</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.dependence" datatype="html">
+        <source>Digital dependence</source>
+        <target>Digital dependence</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.topic.everyday" datatype="html">
+        <source>Technology and everyday life</source>
+        <target>Technology and everyday life</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.read" datatype="html">
+        <source>Get the free book</source>
+        <target>Get the free book</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
+      <trans-unit id="book.listen" datatype="html">
+        <source>Listen to the free audiobook</source>
+        <target>Listen to the free audiobook</target>
+        <note priority="1" from="description">book</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>
