@@ -208,6 +208,23 @@ header.mobile {
         display: none;
         justify-content: center;
         cursor: pointer;
+
+        // A real button, so the keyboard and screen readers can open the menu; it looks like the icon alone.
+        .toggle-button {
+            display: flex;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+
+            &:focus-visible {
+                outline: 3px solid #222f5c;
+                outline-offset: 3px;
+            }
+        }
     }
 
     .child.share-container {

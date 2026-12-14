@@ -56,6 +56,7 @@ export class HeaderComponent implements AfterViewInit {
   readonly faCloudDownloadAlt = faCloudDownloadAlt;
   readonly faExternalLinkAlt = faExternalLinkAlt;
 
+  @ViewChild("menuToggle") menuToggle?: ElementRef<HTMLElement>;
   @ViewChild("moreToggle") moreToggle?: ElementRef<HTMLElement>;
   @ViewChild("moreGroup") moreGroup?: ElementRef<HTMLElement>;
 
@@ -134,12 +135,15 @@ export class HeaderComponent implements AfterViewInit {
     this.moreOpen = false;
   }
 
-  /** Escape closes More and hands focus back to its button. */
+  /** Escape closes More or the burger menu and hands focus back to the button that opened it. */
   @HostListener("document:keydown.escape")
   onEscape() {
     if (this.moreOpen) {
       this.moreOpen = false;
       this.moreToggle?.nativeElement.focus();
+    } else if (this.menuOpen) {
+      this.menuOpen = false;
+      this.menuToggle?.nativeElement.focus();
     }
   }
 

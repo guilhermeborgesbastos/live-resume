@@ -474,6 +474,23 @@ test("mobile navigation opens and closes", async ({ page }) => {
   await expect(nav).toBeVisible();
   await toggle.click();
   await expect(nav).toBeHidden();
+
+  // The trigger is a named button the keyboard can reach: Enter opens, Escape closes and returns focus.
+  const button = page.locator("app-header").getByRole("button", { name: "Menu", exact: true });
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(button).toHaveAttribute("aria-controls", "site-nav");
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(nav).toBeVisible();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Tab");
+  await expect(page.locator("app-header .logo")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(nav.locator("a[href='#about']")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(nav).toBeHidden();
+  await expect(button).toBeFocused();
+
   await toggle.click();
   await expect(nav).toBeVisible();
   // The book has an item of its own in the list, between Experiences and Posts.
@@ -491,6 +508,28 @@ test("mobile navigation opens and closes", async ({ page }) => {
   await nav.locator("a[href='#posts']").click();
   await expect(nav).toBeHidden();
   await expect(page.locator("section#posts")).toBeInViewport();
+});
+
+test("the open burger menu scrolls inside a short screen", async ({ page }) => {
+  // A phone on its side, with the header fixed after some scrolling.
+  await page.setViewportSize({ width: 667, height: 320 });
+  await openResume(page, "en");
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(page.locator("app-resume app-header")).toHaveClass(/sticky/);
+  await page.locator("app-header .navbar-toggle fa-icon").click();
+  const nav = page.locator("app-header .nav-container");
+  await expect(nav).toBeVisible();
+
+  const box = await nav.evaluate(element => ({
+    bottom: element.getBoundingClientRect().bottom, scrollable: element.scrollHeight > element.clientHeight
+  }));
+  expect(box.bottom).toBeLessThanOrEqual(320);
+  expect(box.scrollable).toBe(true);
+  // The last item (the CV) can be scrolled into the viewport.
+  const last = nav.locator("ul > li a").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
 test("the More disclosure lists the other work and closes predictably", async ({ page }) => {

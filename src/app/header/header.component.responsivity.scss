@@ -34,6 +34,13 @@
             border-top: 2px solid #bfbfbf1a;
             padding-top: 1em;
             flex-basis: 100%;
+            // On a short screen (a phone on its side) the list scrolls inside the viewport instead
+            // of running off it. Relative, so the bullets (absolute) scroll with their items.
+            position: relative;
+            max-height: calc(100vh - 100px);
+            max-height: calc(100dvh - 100px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
 
             ul {
                 flex-flow: column;

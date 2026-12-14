@@ -3,14 +3,17 @@
     <header class="mobile" itemscope itemtype="https://schema.org/WPHeader">
 
         <div class="child navbar-toggle">
-            <fa-icon [icon]="faBars" class="bar-icon" (click)="toggleMenu()"></fa-icon>
+            <button #menuToggle type="button" class="toggle-button" [attr.aria-expanded]="menuOpen" aria-controls="site-nav"
+                i18n-aria-label="nav@@nav.menu" aria-label="Menu" (click)="toggleMenu()">
+                <fa-icon [icon]="faBars" class="bar-icon" aria-hidden="true"></fa-icon>
+            </button>
         </div>
 
         <div class="child logo-container" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
             <a (click)="onSectionLink($event, null)" href="#" class="logo" itemprop="name">{{ brand }}</a>
         </div>
 
-        <div class="child nav-container" [hidden]="!menuOpen" itemscope itemtype="https://schema.org/SiteNavigationElement">
+        <div id="site-nav" class="child nav-container" [hidden]="!menuOpen" itemscope itemtype="https://schema.org/SiteNavigationElement">
             <ul>
                 <li><a (click)="onSectionLink($event, 'about')" href="#about" data-section="about" [class.active]="activeSection === 'about'" [attr.aria-current]="current('about')" itemprop="url"><span itemprop="name" i18n="nav@@aboutMe">About me</span></a></li>
                 <li><a (click)="onSectionLink($event, 'experience')" href="#experience" data-section="experience" [class.active]="activeSection === 'experience'" [attr.aria-current]="current('experience')" itemprop="url"><span itemprop="name" i18n="nav@@experiences">Experiences</span></a></li>

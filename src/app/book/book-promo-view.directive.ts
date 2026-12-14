@@ -5,7 +5,11 @@ import { BookPlacement, BookPromoService } from "./book-promo";
 const VISIBLE_RATIO = 0.5;
 const VISIBLE_TIME = 1000;
 
-/** Reports a book promotion as viewed once it has stayed at least half visible for a second. */
+/**
+ * Reports a book promotion as viewed once it has stayed at least half visible for a second, in a
+ * tab the visitor is looking at: time in a background tab does not count, and the second starts
+ * over when the tab comes back.
+ */
 @Directive({ selector: "[appBookPromoView]" })
 export class BookPromoViewDirective implements OnInit, OnDestroy {
   private readonly element = inject(ElementRef<HTMLElement>);
@@ -16,6 +20,8 @@ export class BookPromoViewDirective implements OnInit, OnDestroy {
 
   private observer?: IntersectionObserver;
   private timer?: ReturnType<typeof setTimeout>;
+  private onScreen = false;
+  private readonly onVisibilityChange = () => this.restartTimer();
 
   ngOnInit(): void {
     if (typeof IntersectionObserver === "undefined") {
@@ -24,20 +30,31 @@ export class BookPromoViewDirective implements OnInit, OnDestroy {
     // Scrolling past the promotion must not trigger change detection.
     this.zone.runOutsideAngular(() => {
       this.observer = new IntersectionObserver(([entry]) => {
-        clearTimeout(this.timer);
-        if (entry.intersectionRatio >= VISIBLE_RATIO) {
-          this.timer = setTimeout(() => {
-            this.promo.view(this.appBookPromoView);
-            this.observer?.disconnect();
-          }, VISIBLE_TIME);
-        }
+        this.onScreen = entry.intersectionRatio >= VISIBLE_RATIO;
+        this.restartTimer();
       }, { threshold: VISIBLE_RATIO });
       this.observer.observe(this.element.nativeElement);
+      document.addEventListener("visibilitychange", this.onVisibilityChange);
     });
   }
 
-  ngOnDestroy(): void {
+  private restartTimer(): void {
+    clearTimeout(this.timer);
+    if (this.onScreen && document.visibilityState === "visible") {
+      this.timer = setTimeout(() => {
+        this.promo.view(this.appBookPromoView);
+        this.stop();
+      }, VISIBLE_TIME);
+    }
+  }
+
+  private stop(): void {
     clearTimeout(this.timer);
     this.observer?.disconnect();
+    document.removeEventListener("visibilitychange", this.onVisibilityChange);
+  }
+
+  ngOnDestroy(): void {
+    this.stop();
   }
 }
