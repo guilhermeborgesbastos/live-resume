@@ -4,6 +4,8 @@ import { AnalyticsService } from "../core/analytics.service";
 
 /** One language's destinations and cover (environment `personal.book.<locale>`). */
 export interface BookEdition {
+  /** The book's own site in this language; the cover links to it. */
+  readonly siteUrl: string;
   /** Where the free reading copy is requested. */
   readonly readUrl: string;
   /** Where the free audiobook plays. */
@@ -21,7 +23,9 @@ export enum BookPlacement {
 
 export enum BookFormat {
   Read = "read",
-  Listen = "listen"
+  Listen = "listen",
+  /** The cover, which opens the book's site rather than one format. */
+  Cover = "cover"
 }
 
 export enum BookPromoEvent {

@@ -5,7 +5,7 @@ import { BookFormat, BookPlacement, BookPromoService, bookEdition, campaignUrl }
 import { BookPromoViewDirective } from "./book-promo-view.directive";
 
 /**
- * The featured book: cover, what it is about and the two free ways to get it (read or listen),
+ * The featured book: cover (a link to the book's site), what it is about and the two free ways to get it (read or listen),
  * each on the book's own site. Renders nothing when the environment has no `personal.book`.
  */
 @Component({
@@ -24,6 +24,7 @@ export class BookComponent {
   readonly faHeadphones = faHeadphones;
 
   readonly edition = bookEdition(this.locale);
+  readonly siteUrl = this.edition && campaignUrl(this.edition.siteUrl, this.placement, BookFormat.Cover, this.locale);
   readonly readUrl = this.edition && campaignUrl(this.edition.readUrl, this.placement, BookFormat.Read, this.locale);
   readonly listenUrl = this.edition && campaignUrl(this.edition.listenUrl, this.placement, BookFormat.Listen, this.locale);
 

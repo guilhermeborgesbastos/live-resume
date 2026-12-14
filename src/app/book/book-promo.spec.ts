@@ -1,8 +1,8 @@
 import { BookFormat, BookPlacement, BookSettings, bookEdition, campaignUrl } from "./book-promo";
 
 const BOOK: BookSettings = {
-  en: { readUrl: "https://book.example/get/", listenUrl: "https://book.example/audiobook/", cover: "assets/book/en.webp" },
-  pt: { readUrl: "https://livro.example/baixar/", listenUrl: "https://livro.example/audiolivro/", cover: "assets/book/pt.webp" }
+  en: { siteUrl: "https://book.example/", readUrl: "https://book.example/get/", listenUrl: "https://book.example/audiobook/", cover: "assets/book/en.webp" },
+  pt: { siteUrl: "https://livro.example/", readUrl: "https://livro.example/baixar/", listenUrl: "https://livro.example/audiolivro/", cover: "assets/book/pt.webp" }
 };
 
 describe("book promotion", () => {

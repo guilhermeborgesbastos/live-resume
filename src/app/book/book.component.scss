@@ -14,14 +14,61 @@
     max-width: 1100px;
 }
 
+// The cover as an object, as on the book's own site: a spine down its left edge,
+// and under a mouse it turns a little while a highlight crosses it.
 .cover {
+    position: relative;
+    display: block;
     flex: 0 0 auto;
     width: 280px;
-    // The width/height attributes reserve the 2:3 box before the image loads.
-    height: auto;
-    aspect-ratio: 2 / 3;
+    overflow: hidden;
     border-radius: 6px;
     box-shadow: 0 18px 40px rgba(34, 47, 92, 0.35);
+    transform-origin: left center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+    img {
+        display: block;
+        width: 100%;
+        // The width/height attributes reserve the 2:3 box before the image loads.
+        height: auto;
+        aspect-ratio: 2 / 3;
+    }
+
+    // The spine.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        z-index: 1;
+        width: 5%;
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.08) 70%, transparent);
+    }
+
+    // The highlight.
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 200, 0.22) 50%, transparent 65%);
+        background-size: 250% 100%;
+        background-position: 120% 0;
+        transition: background-position 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+.cover:focus-visible {
+    outline: 3px solid #222f5c;
+    outline-offset: 3px;
+}
+
+// Touch screens get it flat.
+@media (hover: hover) and (pointer: fine) {
+    .cover:hover {
+        transform: perspective(700px) rotateY(-12deg) rotateX(2deg) translateY(-3px);
+
+        &::after { background-position: -20% 0; }
+    }
 }
 
 .copy {
@@ -124,6 +171,13 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .cover,
+    .cover::after {
+        transition: none;
+    }
+
+    .cover:hover { transform: none; }
+
     .action {
         transition: none;
 

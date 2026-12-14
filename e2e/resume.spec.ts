@@ -8,7 +8,7 @@ import {
 const SECTIONS = ["about", "experience", "posts", "contact"] as const;
 
 /** The featured book (environment `personal.book`); a build without one has no section. */
-const BOOK: Record<string, { readUrl: string; listenUrl: string; cover: string }> | null = OWNER.book ?? null;
+const BOOK: Record<string, { siteUrl: string; readUrl: string; listenUrl: string; cover: string }> | null = OWNER.book ?? null;
 
 /** The campaign tags every link to the book's site carries, besides its `utm_content`. */
 const BOOK_CAMPAIGN = { utm_source: "live_resume", utm_medium: "referral", utm_campaign: "book_coauthor" };
@@ -203,22 +203,25 @@ for (const locale of LOCALES) {
       await expect(book.locator(".topics li")).toHaveText([...text.book.topics]);
 
       // The localized cover loads into a box its width/height attributes reserved.
-      const cover = book.locator("img.cover");
+      const cover = book.locator(".cover img");
       await expect(cover).toHaveAttribute("src", edition.cover);
       await expect(cover).toHaveAttribute("alt", text.book.coverAlt);
       await expect(cover).toHaveAttribute("width", "560");
       await expect(cover).toHaveAttribute("height", "840");
       await expect.poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+      await expect(book.getByRole("link", { name: text.book.coverAlt })).toHaveCSS("cursor", "pointer");
       const coverBox = (await cover.boundingBox())!;
       expect(coverBox.height / coverBox.width).toBeCloseTo(1.5, 1);
 
       // Each format goes to this locale's page on the book's site, tagged for its campaign reports.
       const actions = [
-        { format: "read", label: text.book.read, url: edition.readUrl },
-        { format: "listen", label: text.book.listen, url: edition.listenUrl }
+        { format: "read", selector: "a.action.read", label: text.book.read, url: edition.readUrl },
+        { format: "listen", selector: "a.action.listen", label: text.book.listen, url: edition.listenUrl },
+        // The cover is a link too, to the home page of this locale's site.
+        { format: "cover", selector: "a.cover", label: "", url: edition.siteUrl }
       ];
-      for (const { format, label, url } of actions) {
-        const link = book.locator(`a.action.${format}`);
+      for (const { format, selector, label, url } of actions) {
+        const link = book.locator(selector);
         await expect(link).toHaveText(label);
         await expect(link).toHaveAttribute("target", "_blank");
         await expect(link).toHaveAttribute("rel", "noopener");

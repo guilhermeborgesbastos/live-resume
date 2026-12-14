@@ -22,15 +22,17 @@ export const environment = {
     // an app of yours linked from the header menu (opens in a new tab); leave it empty to hide the link
     sideProjectUrl: "https://inburgering.guilhermeborgesbastos.com/",
     // a book of yours, featured between Experience and Posts: per
-    // language, where to get the free reading copy, where to listen, and the cover (under src/).
+    // language, the book's site (the cover links to it), where to get the free reading copy, where to listen, and the cover (under src/).
     // Its texts are the book@@book.* entries in the xlf files. Set it to null to hide it.
     book: {
       en: {
+        siteUrl: "https://lordsoftheclouds.com/",
         readUrl: "https://lordsoftheclouds.com/get/",
         listenUrl: "https://lordsoftheclouds.com/audiobook/",
         cover: "assets/book/cover-en.webp"
       },
       pt: {
+        siteUrl: "https://senhoresdasnuvens.com/",
         readUrl: "https://senhoresdasnuvens.com/baixar/",
         listenUrl: "https://senhoresdasnuvens.com/audiolivro/",
         cover: "assets/book/cover-pt.webp"

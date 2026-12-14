@@ -1,8 +1,10 @@
 @if (edition) {
     <section id="book" aria-labelledby="book-title">
         <div class="container" [appBookPromoView]="placement">
-            <img class="cover" [src]="edition.cover" width="560" height="840" loading="lazy" decoding="async"
-                i18n-alt="book@@book.coverAlt" alt="Cover of the book The Lords of the Clouds"/>
+            <a class="cover" [href]="siteUrl" target="_blank" rel="noopener" (click)="onClick(format.Cover)">
+                <img [src]="edition.cover" width="560" height="840" loading="lazy" decoding="async"
+                    i18n-alt="book@@book.coverAlt" alt="Cover of the book The Lords of the Clouds"/>
+            </a>
             <div class="copy">
                 <p class="badge" i18n="book@@book.badge">Free book + audiobook</p>
                 <h1 id="book-title" i18n="book@@book.title">Beyond the code: The Lords of the Clouds</h1>
