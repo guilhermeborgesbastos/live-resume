@@ -729,6 +729,78 @@
         <target>Ouvir o audiolivro grátis</target>
         <note priority="1" from="description">book</note>
       </trans-unit>
+      <trans-unit id="nav.main" datatype="html">
+        <source>Main</source>
+        <target>Principal</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.more" datatype="html">
+        <source>More</source>
+        <target>Mais</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.book" datatype="html">
+        <source>Book &amp; audiobook</source>
+        <target>Livro e audiolivro</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.book.note" datatype="html">
+        <source>Free, in English and Portuguese</source>
+        <target>Grátis, em inglês e português</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.share" datatype="html">
+        <source>Share</source>
+        <target>Compartilhar</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.askAi" datatype="html">
+        <source>Ask AI</source>
+        <target>Perguntar à IA</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.askAi.label" datatype="html">
+        <source>Ask the AI Assistant</source>
+        <target>Perguntar ao Assistente de IA</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
+      <trans-unit id="nav.menu" datatype="html">
+        <source>Menu</source>
+        <target>Menu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/header/header.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">nav</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

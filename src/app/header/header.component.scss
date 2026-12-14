@@ -1,232 +1,308 @@
-header {
+$navy: #222f5c;
+$soft-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
+
+// The wide header (from 1025px); phones and tablets use header.component.mobile.scss.
+header.wide {
     display: flex;
-    background: transparent;
-    flex-flow: row wrap;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
     max-width: 1400px;
     width: 100%;
+    padding: 0 24px;
 
     ul {
-        display: flex;
-        flex-flow: row wrap;
         list-style-type: none;
         margin: 0;
         padding: 0;
     }
 
-    .child.logo-container {
-        flex-grow: 2;
-        text-align: left;
+    p { margin: 0; }
+
+    // The closed Menu panel and the closed More list, whatever display they have when open.
+    [hidden] { display: none !important; }
+
+    button {
+        font: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+
+    a, button {
+        -webkit-tap-highlight-color: transparent;
+
+        &:focus-visible {
+            outline: 3px solid $navy;
+            outline-offset: 2px;
+        }
+    }
+
+    .logo-container {
+        flex: 1 0 auto;
 
         a {
-            width: 125px;
             text-decoration: none;
             text-transform: uppercase;
             font-size: 35px;
             font-weight: 700;
-            color: #222f5c;
+            color: $navy;
         }
     }
 
-    .child.nav-container {
-        flex-grow: 5;
-        transition: 0.3s;
+    .nav-container {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
 
-        ul {
-            justify-content: flex-end;
+    .group {
+        position: relative;
+
+        > ul {
+            display: flex;
             align-items: center;
-            height: 52px;
-
-            li {
-                text-align: center;
-                margin-right: 0.25em;
-
-                a {
-                    text-transform: capitalize;
-                    text-decoration: none;
-                    font-size: 20px;
-                    font-weight: 600;
-                    color: #222f5c;
-                    padding: 14px;
-                    border-radius: 15px;
-                    transition: 0.3s;
-
-                    &:not(.active):hover {
-                        background-color: #fff;
-                        -webkit-box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16); 
-                        box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
-                    }
-                }
-
-                .active {
-                    background-color: #222f5c;
-                    color: #fff;
-                    font-weight: 600;
-                }
-
-                .external-icon {
-                    margin-left: 6px;
-                    font-size: 0.7em;
-                    vertical-align: 0.15em;
-                }
-
-                // Shown instead of the label on narrow desktops (header.component.responsivity.scss).
-                .compact-icon {
-                    display: none;
-                }
-
-                // Its own stacking context, so the badge's pulse (z-index -1) paints behind the badge
-                // but above the header background.
-                .assistant-link {
-                    position: relative;
-                    isolation: isolate;
-                }
-
-                // Always shown, with a ring that pulses out behind it every 2s (the label stays still).
-                .new-badge {
-                    position: absolute;
-                    top: -6px;
-                    right: -12px;
-                    padding: 1px 7px;
-                    font-size: 11px;
-                    font-weight: 700;
-                    line-height: 1.4;
-                    letter-spacing: 0.04em;
-                    text-transform: uppercase;
-                    color: #fff;
-                    background-color: #222f5c;
-                    border: 2px solid #d4e7fe;
-                    border-radius: 10px;
-                    pointer-events: none;
-
-                    &::after {
-                        content: "";
-                        position: absolute;
-                        inset: -2px;
-                        z-index: -1;
-                        border-radius: inherit;
-                        background-color: #222f5c;
-                        opacity: 0;
-                        animation: new-badge-pulse 2000ms cubic-bezier(0.23, 1, 0.32, 1) infinite;
-                    }
-
-                    @media (prefers-reduced-motion: reduce) {
-                        &::after { animation: none; }
-                    }
-                }
-
-                // First-visit highlight of the AI Assistant link (see HeaderComponent): a white
-                // pill fades in behind the label, a navy ring pulses out twice, then both fade.
-                .assistant-intro {
-                    position: relative;
-                    isolation: isolate;
-
-                    &::before,
-                    &::after {
-                        content: "";
-                        position: absolute;
-                        inset: 0;
-                        border-radius: 15px;
-                        pointer-events: none;
-                        opacity: 0;
-                    }
-
-                    &::before {
-                        z-index: -1;
-                        background-color: #fff;
-                        box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
-                        animation: assistant-intro-pill 2600ms cubic-bezier(0.23, 1, 0.32, 1) both;
-                    }
-
-                    &::after {
-                        border: 2px solid #222f5c;
-                        animation: assistant-intro-ring 900ms cubic-bezier(0.23, 1, 0.32, 1) 250ms 2 both;
-                    }
-
-                    @media (prefers-reduced-motion: reduce) {
-                        &::before { animation-name: assistant-intro-pill-fade; }
-                        &::after { animation: none; }
-                    }
-                }
-            }
+            gap: 4px;
         }
     }
 
-    .child.language-container {
+    // Every link and button of the navigation: a 44px-high target.
+    .item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-sizing: border-box;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        color: $navy;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.2s, box-shadow 0.2s;
 
-        .frame {
+        &:not(.active):hover {
             background-color: #fff;
-            display: inline-block; 
-            border-radius: 15px;
-            -webkit-box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16); 
-            box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
+            box-shadow: $soft-shadow;
+        }
 
-            ul {
-                height: 52px;
-                text-align: center;
-
-                li {
-                    flex-grow: 1;
-                    display: inline-block;
-                    height: 25px;
-                    margin: 14px 0 0 0;
-                    border-right: 2px solid #bfbfbf3b;
-
-                    a {
-                        display: inline-block;
-                        margin: 0 15px;
-                        text-decoration: none;
-                        text-transform: uppercase;
-                        font-size: 20px;
-                        font-weight: 600;
-                        color: #222f5c59;
-                        transition: 0.3s;
-
-                        &:hover {
-                            color: #222f5c;
-                        }
-                    }
-
-                    .active {
-                        color: #222f5c;
-                    }
-
-                    &:last-of-type {
-                        border-right: none;
-                    }
-                }
-
-                &:before {
-                    content: "\202f\202d";
-                }
-            }
+        &.active {
+            background-color: $navy;
+            color: #fff;
         }
     }
 
-    .child.navbar-toggle {
-        flex-grow: 1;
-        display: none;
-        justify-content: center;
-        cursor: pointer;
+    .more-toggle {
+        .chevron {
+            font-size: 0.7em;
+            transition: transform 0.2s;
+        }
+
+        &[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+        // The section in view (the book) is one of the links inside.
+        &.current { box-shadow: inset 0 -3px 0 $navy; }
     }
 
-    .child.share-container {
-        // visible only for mobile browsers that accept share intent.
-        display: none;
-        margin-left: 10px;
+    .more-panel {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 270px;
+        padding: 8px;
+        border-radius: 14px;
         background-color: #fff;
-        padding: 11px;
-        border-radius: 15px;
-        box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
-        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(34, 47, 92, 0.2);
 
-        .icon {
-            font-size: 25px;
-            color: #4e5562;
+        .item {
+            width: 100%;
 
-            &:hover {
-                color: #222f5c;
+            &:not(.active):hover {
+                background-color: #eaf2fd;
+                box-shadow: none;
             }
-        }        
+        }
+
+        // Every row spans the list, so highlights line up whatever the label's length.
+        li { width: 100%; }
+
+        // Share is a utility, set apart from the destinations.
+        .utility {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 2px solid #bfbfbf3b;
+        }
+    }
+
+    // A destination with a line saying what it is.
+    .detailed {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2px;
+        padding: 8px 12px;
+        white-space: normal;
+
+        .item-note {
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .external-icon {
+            margin-left: 6px;
+            font-size: 0.7em;
+            vertical-align: 0.15em;
+        }
+    }
+
+    // Its own stacking context, so the badge's pulse (z-index -1) paints behind the badge but
+    // above the header background.
+    .assistant-link {
+        position: relative;
+        isolation: isolate;
+        margin-right: 8px;
+    }
+
+    // Always shown, with a ring that pulses out behind it every 2s (the label stays still).
+    .new-badge {
+        position: absolute;
+        top: -9px;
+        right: -14px;
+        padding: 1px 7px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #fff;
+        background-color: $navy;
+        border: 2px solid #d4e7fe;
+        border-radius: 10px;
+        pointer-events: none;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            z-index: -1;
+            border-radius: inherit;
+            background-color: $navy;
+            opacity: 0;
+            animation: new-badge-pulse 2000ms cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &::after { animation: none; }
+        }
+    }
+
+    // First-visit highlight of the Ask AI link (see HeaderComponent): a white pill fades in
+    // behind the label, a navy ring pulses out twice, then both fade.
+    .assistant-intro {
+        position: relative;
+        isolation: isolate;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        &::before {
+            z-index: -1;
+            background-color: #fff;
+            box-shadow: $soft-shadow;
+            animation: assistant-intro-pill 2600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        &::after {
+            border: 2px solid $navy;
+            animation: assistant-intro-ring 900ms cubic-bezier(0.23, 1, 0.32, 1) 250ms 2 both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &::before { animation-name: assistant-intro-pill-fade; }
+            &::after { animation: none; }
+        }
+    }
+
+    .language-container ul {
+        display: flex;
+        border-radius: 12px;
+        background-color: #fff;
+        box-shadow: $soft-shadow;
+
+        // The divider between the two languages.
+        li + li { background: linear-gradient(#bfbfbf3b, #bfbfbf3b) left center / 2px 22px no-repeat; }
+
+        a {
+            display: block;
+            padding: 0 13px;
+            line-height: 44px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            color: #222f5c99;
+            transition: color 0.2s;
+
+            &:hover, &.active { color: $navy; }
+        }
+    }
+}
+
+// The text is 20px where the row has room for it, and steps down as the window narrows.
+@media screen and (max-width: 1399px) {
+    header.wide {
+        .item {
+            padding: 0 11px;
+            font-size: 18px;
+        }
+
+        .language-container ul a { font-size: 18px; }
+    }
+}
+
+// Narrow desktops: the same row, set tighter so it fits from 1025px in both languages.
+@media screen and (max-width: 1199px) {
+    header.wide {
+        gap: 6px;
+        padding: 0 14px;
+
+        .logo-container a { font-size: 30px; }
+
+        .nav-container,
+        .group > ul {
+            gap: 0;
+        }
+
+        .item {
+            gap: 6px;
+            padding: 0 8px;
+            font-size: 18px;
+        }
+
+        .language-container ul a {
+            padding: 0 10px;
+            font-size: 18px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header.wide .item,
+    header.wide .more-toggle .chevron {
+        transition: none;
     }
 }
 
@@ -243,12 +319,12 @@ header {
     100% { opacity: 0; }
 }
 
-@keyframes assistant-intro-ring {
-    0% { opacity: 0.6; transform: scale(1); }
-    100% { opacity: 0; transform: scale(1.25); }
-}
-
 @keyframes new-badge-pulse {
     0% { opacity: 0.5; transform: scale(1); }
     70%, 100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes assistant-intro-ring {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.25); }
 }

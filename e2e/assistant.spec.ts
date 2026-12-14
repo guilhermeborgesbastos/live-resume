@@ -329,7 +329,7 @@ for (const locale of LOCALES) {
         }
       };
       await openMenu();
-      await nav.getByRole("link", { name: text.nav }).click();
+      await nav.locator("a[data-section='assistant']").click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/assistant$`));
       await expect(page.locator("app-header a[data-section='assistant']")).toHaveClass(/active/);
       await expect(page.locator("app-header .language-container a").first()).toHaveAttribute("href", "/en/assistant");
@@ -341,7 +341,7 @@ for (const locale of LOCALES) {
       await expect(page.locator("section#about")).toBeInViewport();
 
       await openMenu();
-      await nav.getByRole("link", { name: text.nav }).click();
+      await nav.locator("a[data-section='assistant']").click();
       await expect(page.locator(".message.assistant")).toHaveCount(1);
 
       // A reload starts a new session.
@@ -497,7 +497,24 @@ test("the AI Assistant nav link is highlighted once, on the first visit only", a
   await expect(link).not.toHaveClass(/assistant-intro/);
 });
 
-test("the AI Assistant nav link always shows a New badge", async ({ page }) => {
+test("the Ask AI link names the assistant and marks its page as current", async ({ page }) => {
+  test.skip(isMobile(page), "the burger menu keeps the AI Assistant label");
+  await openResume(page, "en");
+  const link = page.locator('app-header a[data-section="assistant"]');
+  await expect(link.locator("span[itemprop='name']")).toHaveText("Ask AI");
+  await expect(link).toHaveAccessibleName("Ask the AI Assistant");
+  await expect(link).not.toHaveAttribute("aria-current");
+  // The CV link is plain text, with no icon beside it.
+  await expect(page.locator("app-header a.cv-link")).toHaveText("CV");
+  await expect(page.locator("app-header a.cv-link fa-icon")).toHaveCount(0);
+
+  await page.goto("/en/assistant");
+  await expect(page.locator("app-assistant-page h1")).toBeVisible();
+  await expect(link).toHaveAttribute("aria-current", "page");
+  await expect(link).toHaveClass(/active/);
+});
+
+test("the assistant nav link always shows a New badge", async ({ page }) => {
   await openResume(page, "en");
   if (isMobile(page)) {
     await page.locator("app-header .navbar-toggle fa-icon").click();
@@ -505,8 +522,9 @@ test("the AI Assistant nav link always shows a New badge", async ({ page }) => {
   const badge = page.locator('app-header a[data-section="assistant"] .new-badge');
   await expect(badge).toBeVisible();
   await expect(badge).toHaveText(/new/i);
-  // The badge is decorative: the link keeps its plain accessible name.
-  await expect(page.locator('app-header a[data-section="assistant"]')).toHaveAccessibleName("AI Assistant");
+  // The badge is decorative: it stays out of the link's accessible name.
+  await expect(page.locator('app-header a[data-section="assistant"]'))
+    .toHaveAccessibleName(isMobile(page) ? "AI Assistant" : "Ask the AI Assistant");
 
   // It stays after the visitor has used the assistant.
   await page.goto("/en/assistant");

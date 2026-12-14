@@ -36,12 +36,10 @@ export class ResumeComponent {
   readonly launcherSections = ["about", "experience", "book", "posts"];
 
   pageYOffset: number = 0;
-  pageXOffset: number;
 
   private stopKeepingFragmentInView?: () => void;
 
   constructor() {
-    this.checkResize();
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd), takeUntilDestroyed(this.destroyRef))
@@ -54,12 +52,6 @@ export class ResumeComponent {
   checkScroll() {
     this.pageYOffset = window.pageYOffset;
     this.isSticky = pageYOffset >= 250;
-  }
-
-  @HostListener("window:resize")
-  @debounce(25)
-  checkResize() {
-    this.pageXOffset = window.innerWidth;
   }
 
   @debounce(150)

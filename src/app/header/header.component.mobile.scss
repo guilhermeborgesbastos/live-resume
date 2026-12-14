@@ -1,0 +1,272 @@
+// The burger-menu header of phones and tablets (up to 1024px); header.component.scss has the wide one.
+header.mobile {
+    display: flex;
+    background: transparent;
+    flex-flow: row wrap;
+    max-width: 1400px;
+    width: 100%;
+
+    ul {
+        display: flex;
+        flex-flow: row wrap;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .child.logo-container {
+        flex-grow: 2;
+        text-align: left;
+
+        a {
+            width: 125px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 35px;
+            font-weight: 700;
+            color: #222f5c;
+        }
+    }
+
+    .child.nav-container {
+        flex-grow: 5;
+        transition: 0.3s;
+
+        ul {
+            justify-content: flex-end;
+            align-items: center;
+            height: 52px;
+
+            li {
+                text-align: center;
+                margin-right: 0.25em;
+
+                a {
+                    text-transform: capitalize;
+                    text-decoration: none;
+                    font-size: 20px;
+                    font-weight: 600;
+                    color: #222f5c;
+                    padding: 14px;
+                    border-radius: 15px;
+                    transition: 0.3s;
+
+                    &:not(.active):hover {
+                        background-color: #fff;
+                        -webkit-box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16); 
+                        box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
+                    }
+                }
+
+                .active {
+                    background-color: #222f5c;
+                    color: #fff;
+                    font-weight: 600;
+                }
+
+                .external-icon {
+                    margin-left: 6px;
+                    font-size: 0.7em;
+                    vertical-align: 0.15em;
+                }
+
+                // Shown instead of the label on narrow desktops (header.component.responsivity.scss).
+                .compact-icon {
+                    display: none;
+                }
+
+                // Its own stacking context, so the badge's pulse (z-index -1) paints behind the badge
+                // but above the header background.
+                .assistant-link {
+                    position: relative;
+                    isolation: isolate;
+                }
+
+                // Always shown, with a ring that pulses out behind it every 2s (the label stays still).
+                .new-badge {
+                    position: absolute;
+                    top: -6px;
+                    right: -12px;
+                    padding: 1px 7px;
+                    font-size: 11px;
+                    font-weight: 700;
+                    line-height: 1.4;
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
+                    color: #fff;
+                    background-color: #222f5c;
+                    border: 2px solid #d4e7fe;
+                    border-radius: 10px;
+                    pointer-events: none;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        inset: -2px;
+                        z-index: -1;
+                        border-radius: inherit;
+                        background-color: #222f5c;
+                        opacity: 0;
+                        animation: new-badge-pulse 2000ms cubic-bezier(0.23, 1, 0.32, 1) infinite;
+                    }
+
+                    @media (prefers-reduced-motion: reduce) {
+                        &::after { animation: none; }
+                    }
+                }
+
+                // First-visit highlight of the AI Assistant link (see HeaderComponent): a white
+                // pill fades in behind the label, a navy ring pulses out twice, then both fade.
+                .assistant-intro {
+                    position: relative;
+                    isolation: isolate;
+
+                    &::before,
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 15px;
+                        pointer-events: none;
+                        opacity: 0;
+                    }
+
+                    &::before {
+                        z-index: -1;
+                        background-color: #fff;
+                        box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
+                        animation: assistant-intro-pill 2600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+                    }
+
+                    &::after {
+                        border: 2px solid #222f5c;
+                        animation: assistant-intro-ring 900ms cubic-bezier(0.23, 1, 0.32, 1) 250ms 2 both;
+                    }
+
+                    @media (prefers-reduced-motion: reduce) {
+                        &::before { animation-name: assistant-intro-pill-fade; }
+                        &::after { animation: none; }
+                    }
+                }
+            }
+        }
+    }
+
+    .child.language-container {
+
+        .frame {
+            background-color: #fff;
+            display: inline-block; 
+            border-radius: 15px;
+            -webkit-box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16); 
+            box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
+
+            ul {
+                height: 52px;
+                text-align: center;
+
+                li {
+                    flex-grow: 1;
+                    display: inline-block;
+                    height: 25px;
+                    margin: 14px 0 0 0;
+                    border-right: 2px solid #bfbfbf3b;
+
+                    a {
+                        display: inline-block;
+                        margin: 0 15px;
+                        text-decoration: none;
+                        text-transform: uppercase;
+                        font-size: 20px;
+                        font-weight: 600;
+                        color: #222f5c59;
+                        transition: 0.3s;
+
+                        &:hover {
+                            color: #222f5c;
+                        }
+                    }
+
+                    .active {
+                        color: #222f5c;
+                    }
+
+                    &:last-of-type {
+                        border-right: none;
+                    }
+                }
+
+                &:before {
+                    content: "\202f\202d";
+                }
+            }
+        }
+    }
+
+    .child.navbar-toggle {
+        flex-grow: 1;
+        display: none;
+        justify-content: center;
+        cursor: pointer;
+
+        // A real button, so the keyboard and screen readers can open the menu; it looks like the icon alone.
+        .toggle-button {
+            display: flex;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+
+            &:focus-visible {
+                outline: 3px solid #222f5c;
+                outline-offset: 3px;
+            }
+        }
+    }
+
+    .child.share-container {
+        // visible only for mobile browsers that accept share intent.
+        display: none;
+        margin-left: 10px;
+        background-color: #fff;
+        padding: 11px;
+        border-radius: 15px;
+        box-shadow: 0 0 9px 0 rgba(112, 112, 112, 0.16);
+        cursor: pointer;
+
+        .icon {
+            font-size: 25px;
+            color: #4e5562;
+
+            &:hover {
+                color: #222f5c;
+            }
+        }        
+    }
+}
+
+@keyframes assistant-intro-pill {
+    0% { opacity: 0; transform: scale(0.95); }
+    10% { opacity: 1; transform: scale(1); }
+    85% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes assistant-intro-pill-fade {
+    0% { opacity: 0; }
+    10%, 85% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes assistant-intro-ring {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.25); }
+}
+
+@keyframes new-badge-pulse {
+    0% { opacity: 0.5; transform: scale(1); }
+    70%, 100% { opacity: 0; transform: scale(1.35); }
+}
