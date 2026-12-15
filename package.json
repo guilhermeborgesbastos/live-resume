@@ -14,6 +14,7 @@
     "validate:posts": "node .claude/skills/add-post/scripts/posts.mjs validate",
     "validate:context": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/assistant-context.mjs validate",
     "test:cloudfront": "node --test cloudfront/locale-routing.test.mjs",
+    "test:seo": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/seo.test.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project live-resume-a575a scripts/firestore-rules-check.sh",
     "test:e2e": "npm run build-locale && playwright test",
     "test:e2e:run": "playwright test",
@@ -21,7 +22,7 @@
     "int:extract": "ng extract-i18n --output-path src/locales",
     "build-locale:en": "ng build --configuration production,en",
     "build-locale:pt": "ng build --configuration production,pt",
-    "build-locale": "npm run build-locale:en && npm run build-locale:pt"
+    "build-locale": "npm run build-locale:en && npm run build-locale:pt && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seo.mjs"
   },
   "private": true,
   "engines": {

@@ -37,6 +37,22 @@ export const environment = {
         listenUrl: "https://senhoresdasnuvens.com/audiolivro/",
         cover: "assets/book/cover-pt.webp"
       }
+    },
+    // how search engines and link previews present the page, per language: the title (also the
+    // browser tab's), the description under it and your job title. scripts/seo.mjs writes them into
+    // each build's <head> with the canonical address, the language links and the structured data.
+    // Set it to null to use "Live Resume - <name>" and the pitch.
+    seo: {
+      en: {
+        title: "Guilherme Borges Bastos | Full-Stack & DevOps Engineer",
+        description: "I'm Guilherme Borges Bastos, a Full-Stack & DevOps Engineer with over 10 years of experience. See my work history, articles and book, or ask my AI assistant about my CV.",
+        jobTitle: "Full-Stack & DevOps Engineer"
+      },
+      pt: {
+        title: "Guilherme Borges Bastos | Engenheiro Full-Stack & DevOps",
+        description: "Sou Guilherme Borges Bastos, Engenheiro Full-Stack & DevOps com mais de 10 anos de experiência. Veja minha trajetória, artigos e livro, ou pergunte ao meu assistente de IA sobre o meu currículo.",
+        jobTitle: "Engenheiro Full-Stack & DevOps"
+      }
     }
   },
   // Your Firebase web app's config (Firebase console → Project settings → Your apps). Left empty,

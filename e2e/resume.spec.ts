@@ -1,5 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { join } from "path";
+import { pageSeo } from "../src/app/core/seo";
 import { environment } from "../src/environments/environment.prod";
 import {
   APP_CHECK_TOKEN, expect, FIREBASE_CONFIGURED, isMobile, Locale, LOCALES, openResume, OWNER, RECAPTCHA_TOKEN, test, TEXT
@@ -76,7 +77,7 @@ for (const locale of LOCALES) {
         expect(diagnostics.externalRequests.filter(r => /googleapis|googletagmanager/.test(r))).toEqual([]);
       }
 
-      await expect(page).toHaveTitle(`Live Resume - ${OWNER.name}`);
+      await expect(page).toHaveTitle(pageSeo(OWNER, locale).title);
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
       await expect(page.locator("app-header header")).toBeVisible();
       await expect(page.locator("app-header .logo")).toHaveText(OWNER.brand);
@@ -748,7 +749,7 @@ test.describe("static server", () => {
     });
   }
 
-  test("nothing is served outside the locale prefixes", async ({ request }) => {
+  test("nothing but robots.txt and sitemap.xml is served outside the locale prefixes", async ({ request }) => {
     for (const path of ["/", "/index.html", "/fr/", "/enx/"]) {
       expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(404);
     }
