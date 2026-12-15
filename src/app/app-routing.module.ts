@@ -1,14 +1,16 @@
-import { NgModule } from "@angular/core";
+import { LOCALE_ID, NgModule, inject } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { ResumeComponent } from "./resume/resume.component";
 import { environment } from "../environments/environment";
+import { pageSeo } from "./core/seo";
 
 const OWNER_NAME = environment.personal.name;
 
 // The resume is the root; section paths redirect to its fragments. "/assistant" is the lazy CV
 // assistant page; any other URL is rendered as "page-not-found".
 const routes: Routes = [
-  { path: "", component: ResumeComponent, title: `Live Resume - ${OWNER_NAME}` },
+  // The resume's title is this language's `personal.seo` title, the same one the built <head> carries.
+  { path: "", component: ResumeComponent, title: () => pageSeo(environment.personal, inject(LOCALE_ID)).title },
   {
     path: "assistant",
     loadComponent: () => import("./assistant/pages/assistant-page/assistant-page.component").then(m => m.AssistantPageComponent),

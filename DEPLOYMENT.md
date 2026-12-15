@@ -18,20 +18,22 @@ IAM permissions, credentials) and then each deploy.
 1. Stops right away if `CLOUDFRONT_LIVERESUME_DISTRIBUTION_ID` is not set (skipped with `--stage-only`).
 2. Deletes `./dist` and builds both locales (`npm run build-locale`, which uses the `production`
    configuration, so scripts, styles and `media/` files get content hashes in their names, e.g.
-   `main-FNCGJIU4.js`).
+   `main-FNCGJIU4.js`). The build's last step, `scripts/seo.mjs`, writes each locale's `<head>`
+   and `dist/root/` ([Search engines](#search-engines)).
 3. Stages the bucket's layout in `dist/site/`:
 
    | Staged file | Bucket key | Served at |
    | --- | --- | --- |
    | `dist/site/en/` (from `dist/en/browser/en/`) | `en/…` | `/en/` |
    | `dist/site/pt/` (from `dist/pt/browser/pt/`) | `pt/…` | `/pt/index.html` |
-   | `dist/site/index.html` (copy of `en/index.html`, absolute `og:image`) | `index.html` | `/` |
+   | `dist/site/index.html` (from `dist/root/`, a copy of `en/index.html`) | `index.html` | `/` |
+   | `dist/site/robots.txt`, `dist/site/sitemap.xml` (from `dist/root/`) | `robots.txt`, `sitemap.xml` | `/robots.txt`, `/sitemap.xml` |
 
    It stops before touching AWS if a locale's `index.html` is missing, a script, style or
-   `media/` file has no content hash in its name, or the root page cannot be generated.
+   `media/` file has no content hash in its name, or a root file is missing.
 4. With `--stage-only`, it exits here.
 5. Empties the bucket (`aws s3 rm --recursive`), uploads `en/`, `pt/` and the root
-   `index.html` (`aws s3 cp`) with a `Cache-Control` header:
+   `index.html`, `robots.txt` and `sitemap.xml` (`aws s3 cp`) with a `Cache-Control` header:
 
    | Files | `Cache-Control` | Why |
    | --- | --- | --- |
@@ -185,7 +187,9 @@ S3 has no object for `pt/` or `pt/assistant`, so without help CloudFront answers
 error page, the English `index.html`, and the English app shows "page not found". The function
 in `cloudfront/locale-routing.js` routes like the Docker image's `docker/nginx.conf`: `/en` and
 `/pt` redirect to `/en/` and `/pt/`, any extension-less path under a locale serves that
-locale's `index.html`, and files pass through unchanged. `npm run test:cloudfront` checks it.
+locale's `index.html`, and files pass through unchanged. It also redirects the `www.` host to the
+same address on the bare domain (301, path and query kept), so each page has one address: the
+canonical one in its `<head>` and in `sitemap.xml`. `npm run test:cloudfront` checks it.
 
 This needs CloudFront admin rights, not the deploy-only user. In the CloudFront console:
 
@@ -203,6 +207,8 @@ This needs CloudFront admin rights, not the deploy-only user. In the CloudFront 
      curl -s "https://$host/pt/" | grep -o '<html lang="[a-z]*"'  # lang="pt"
      curl -s "https://$host/pt/assistant" | grep -o '<html lang="[a-z]*"'
    done
+   # www. answers with a redirect to the bare domain:
+   curl -sI "https://www.guilhermeborgesbastos.com/pt/?x=1" | grep -iE "^HTTP|^location"   # 301, https://guilhermeborgesbastos.com/pt/?x=1
    ```
 
 When you change the function, edit the file first, run the test, paste it into the console and
@@ -267,6 +273,53 @@ git restore --source master deploy.sh
 npm ci && AWS_PROFILE=live-resume ./deploy.sh
 git restore deploy.sh && git switch master
 ```
+
+## Search engines
+
+What crawlers read is generated, not edited: `scripts/seo.mjs` runs at the end of
+`npm run build-locale` and takes everything from `personal` in `environment.prod.ts` (`siteUrl`,
+`seo`, `name`) and the CV data.
+
+| Output | Holds |
+| --- | --- |
+| `<head>` of `en/index.html` and `pt/index.html` | that language's title and description, `index, follow`, the canonical address (`https://<site>/<locale>/`), `hreflang` links to both languages and `x-default` (English), Open Graph and Twitter tags with an absolute image address, and schema.org JSON-LD (`WebSite`, `ProfilePage`, `Person` with employer, schools, languages and profile links from the CV data) |
+| `/robots.txt` | allows everything and names the sitemap |
+| `/sitemap.xml` | the resume in each language, each with its translations; no dates or priorities |
+| `/index.html` | the English page; its canonical address is `/en/` |
+
+Only the resume is offered to search. The assistant page and unknown addresses are served the
+same `index.html` (S3 cannot answer them with a 404), so the app marks them `noindex, follow`
+and removes the canonical link once it runs (`core/seo.service.ts`; the policy per route is in
+`core/seo.ts`, which the sitemap uses too). `/about`, `/posts` and the like are fragments of the
+resume and consolidate on its canonical address.
+
+After a deploy that changes any of this:
+
+```bash
+for host in guilhermeborgesbastos.com; do
+  curl -s "https://$host/robots.txt"                                  # Allow: / and the Sitemap line
+  curl -s "https://$host/sitemap.xml" | grep -o "<loc>[^<]*</loc>"     # /en/ and /pt/
+  for locale in en pt; do
+    curl -s "https://$host/$locale/" | grep -oE '<title>[^<]*|rel="canonical" href="[^"]*|hreflang="[^"]*" href="[^"]*'
+  done
+done
+```
+
+Then, once per domain and by hand (none of it can be done from this repository):
+
+1. In [Google Search Console](https://search.google.com/search-console), add a **Domain**
+   property for the site (verified with a DNS TXT record), so `www.` and the bare domain are
+   covered together.
+2. **Sitemaps → Add a new sitemap**: `https://guilhermeborgesbastos.com/sitemap.xml`.
+3. **URL inspection** on `/en/` and `/pt/`: check "Crawl allowed", "Indexing allowed" and that
+   the Google-selected canonical is the page itself, then **Request indexing**. A sitemap helps
+   discovery; it does not guarantee indexing or a date for it.
+4. Check the structured data with the [Rich Results Test](https://search.google.com/test/rich-results)
+   or the [Schema.org validator](https://validator.schema.org/), and the link preview with a
+   share-preview debugger of the network you care about.
+
+Not covered here: Core Web Vitals field data (read it in Search Console once there is traffic),
+IndexNow notifications, an `llms.txt` file and Markdown content negotiation.
 
 ## Contact form captcha (Firebase App Check)
 

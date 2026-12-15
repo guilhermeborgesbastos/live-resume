@@ -3,13 +3,13 @@
 #
 #   dist/en/browser/en/  ->  s3://www.guilhermeborgesbastos.com/en/  (https://guilhermeborgesbastos.com/en/)
 #   dist/pt/browser/pt/  ->  s3://www.guilhermeborgesbastos.com/pt/  (https://guilhermeborgesbastos.com/pt/)
-#   dist/site/index.html ->  s3://www.guilhermeborgesbastos.com/index.html  (https://guilhermeborgesbastos.com/)
+#   dist/root/          ->  s3://www.guilhermeborgesbastos.com/  (index.html, robots.txt, sitemap.xml)
 #
-# The root index.html is a copy of the English one: its <base href="/en/"> loads the
-# English app from the bucket root. Only og:image is rewritten to an absolute URL,
-# because crawlers resolve it against the page URL rather than the base href. It is
-# regenerated on every deploy since the scripts and fonts it references change with
-# each build.
+# The build's last step (scripts/seo.mjs) writes each locale's <head> and dist/root. The root
+# index.html is a copy of the English one: its <base href="/en/"> loads the English app from
+# the bucket root, and its canonical address is /en/. It is regenerated on every deploy since
+# the scripts and fonts it references change with each build. robots.txt and sitemap.xml must
+# be at the domain root: crawlers do not look for them under /en/.
 #
 # The Angular application builder nests each localized build under browser/<locale>/,
 # so copying dist/<locale> as a whole would publish browser/<locale>/... instead of
@@ -44,7 +44,6 @@ if [ "$STAGE_ONLY" = false ] && [ "${#DISTRIBUTION_IDS[@]}" -eq 0 ]; then
 fi
 
 BUCKET="s3://www.guilhermeborgesbastos.com"
-SITE_URL="https://www.guilhermeborgesbastos.com"
 LOCALES=(en pt)
 SITE_DIR="./dist/site"
 
@@ -68,15 +67,22 @@ for locale in "${LOCALES[@]}"; do
   cp -R "$build_dir" "$SITE_DIR/$locale"
 done
 
-sed 's|<meta property="og:image" content="\./assets/|<meta property="og:image" content="'"$SITE_URL"'/en/assets/|' \
-  "$SITE_DIR/en/index.html" > "$SITE_DIR/index.html"
-if ! grep -q "content=\"$SITE_URL/en/assets/og-image.png\"" "$SITE_DIR/index.html"; then
-  echo "Could not point og:image of the root index.html at $SITE_URL/en/; nothing was published." >&2
+ROOT_FILES=(index.html robots.txt sitemap.xml)
+for file in "${ROOT_FILES[@]}"; do
+  if [ ! -f "./dist/root/$file" ]; then
+    echo "Missing ./dist/root/$file (written by scripts/seo.mjs); nothing was published." >&2
+    exit 1
+  fi
+  cp "./dist/root/$file" "$SITE_DIR/$file"
+done
+# Crawlers resolve og:image against the page's URL, not its base href: it must be absolute.
+if ! grep -q '<meta property="og:image" content="https://' "$SITE_DIR/index.html"; then
+  echo "The root index.html has no absolute og:image; nothing was published." >&2
   exit 1
 fi
 
 if [ "$STAGE_ONLY" = true ]; then
-  echo "Staged ${LOCALES[*]} and the root index.html in $SITE_DIR (not published)."
+  echo "Staged ${LOCALES[*]} and the root ${ROOT_FILES[*]} in $SITE_DIR (not published)."
   exit 0
 fi
 
@@ -88,7 +94,9 @@ for locale in "${LOCALES[@]}"; do
   aws s3 cp "$SITE_DIR/$locale" "$BUCKET/$locale" --recursive --cache-control no-cache \
     --exclude '*.js' --exclude '*.css' --exclude 'media/*'
 done
-aws s3 cp "$SITE_DIR/index.html" "$BUCKET/index.html" --cache-control no-cache
+for file in "${ROOT_FILES[@]}"; do
+  aws s3 cp "$SITE_DIR/$file" "$BUCKET/$file" --cache-control no-cache
+done
 
 # Invalidate every distribution even if one fails, then report the ones that did.
 failed=()

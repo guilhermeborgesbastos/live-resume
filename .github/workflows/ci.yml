@@ -32,6 +32,9 @@ jobs:
       - name: CloudFront locale routing
         run: npm run test:cloudfront
 
+      - name: SEO build step tests
+        run: npm run test:seo
+
       - name: Unit tests
         run: npm test -- --watch=false --browsers=ChromeHeadless
 

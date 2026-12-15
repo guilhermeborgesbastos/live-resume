@@ -3,7 +3,8 @@
 // `/en` and `/pt` redirect to `/en/` and `/pt/`, each locale serves its own build, unknown
 // non-file paths fall back to the locale's index.html (so the Angular router can render
 // the 404 page), missing files return a real 404 so broken assets fail the suite, and
-// nothing is served outside the locale prefixes.
+// outside the locale prefixes only /robots.txt and /sitemap.xml are served (dist/root, written
+// by scripts/seo.mjs).
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
@@ -11,6 +12,8 @@ import { extname, join, normalize, resolve } from "node:path";
 const port = Number(process.env.E2E_PORT || 4300);
 const distRoot = resolve(process.env.E2E_DIST || "dist");
 const locales = ["en", "pt"];
+// What crawlers ask the domain root for.
+const rootFiles = ["/robots.txt", "/sitemap.xml"];
 
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
@@ -53,6 +56,10 @@ const server = createServer(async (req, res) => {
     const { pathname } = new URL(req.url, `http://${req.headers.host}`);
     const [, locale] = pathname.split("/");
 
+    if (rootFiles.includes(pathname) && await isFile(join(distRoot, "root", pathname))) {
+      await sendFile(res, join(distRoot, "root", pathname));
+      return;
+    }
     if (!locales.includes(locale)) {
       res.writeHead(404, { "Content-Type": "text/plain" });
       res.end("Not found");
