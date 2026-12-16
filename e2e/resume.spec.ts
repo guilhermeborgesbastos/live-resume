@@ -214,6 +214,26 @@ for (const locale of LOCALES) {
       const coverBox = (await cover.boundingBox())!;
       expect(coverBox.height / coverBox.width).toBeCloseTo(1.5, 1);
 
+      // Without a mouse the cover turns while it is in the middle of the screen, and lies flat
+      // again once it is scrolled away. With a mouse it only turns on hover.
+      const coverLink = book.locator("a.cover");
+      const hasMouse = await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches);
+      await coverLink.evaluate(element => element.scrollIntoView({ block: "center" }));
+      if (hasMouse) {
+        await expect(coverLink).not.toHaveClass(/tilted/);
+        await expect(coverLink).toHaveCSS("transform", "none");
+        await coverLink.hover();
+        await expect(coverLink).not.toHaveCSS("transform", "none");
+        await page.mouse.move(0, 0);
+      } else {
+        await expect(coverLink).toHaveClass(/tilted/);
+        await expect(coverLink).not.toHaveCSS("transform", "none");
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(coverLink).not.toHaveClass(/tilted/);
+        await expect(coverLink).toHaveCSS("transform", "none");
+        await book.scrollIntoViewIfNeeded();
+      }
+
       // Each format goes to this locale's page on the book's site, tagged for its campaign reports.
       const actions = [
         { format: "read", selector: "a.action.read", label: text.book.read, url: edition.readUrl },

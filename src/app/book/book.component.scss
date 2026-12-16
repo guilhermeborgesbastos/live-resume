@@ -62,13 +62,20 @@
     outline-offset: 3px;
 }
 
-// Touch screens get it flat.
-@media (hover: hover) and (pointer: fine) {
-    .cover:hover {
-        transform: perspective(700px) rotateY(-12deg) rotateX(2deg) translateY(-3px);
+@mixin tilted {
+    transform: perspective(700px) rotateY(-12deg) rotateX(2deg) translateY(-3px);
 
-        &::after { background-position: -20% 0; }
-    }
+    &::after { background-position: -20% 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cover:hover { @include tilted; }
+}
+
+// Touch screens have no hover: the cover turns when it is scrolled into the middle of the
+// screen (BookCoverTiltDirective sets the class).
+@media (prefers-reduced-motion: no-preference) {
+    .cover.tilted { @include tilted; }
 }
 
 .copy {
